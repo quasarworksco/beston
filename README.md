@@ -13,6 +13,6 @@ Es una demo visual: los anuncios son datos de ejemplo, el pago es una simulació
 - `/propuesta/` — propuesta comercial EN/ES
 
 ## Publicación
-GitHub Pages desde `main`. Todas las rutas son relativas.
+GitHub Pages desde `main` (repositorio `quasarworksco/beston`), en https://beston.dgp-link.com. Todas las rutas son relativas.
 
 Diseñado por [DGP Global Group](https://dgpglobalgroup.com).

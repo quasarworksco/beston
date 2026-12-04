@@ -10,7 +10,9 @@
   <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
   <meta property="og:title" content="BESTON · Platform proposal" />
   <meta property="og:description" content="Live demo + proposal: search, compare, reserve and pay online. $1,200 · 7 days." />
-  <meta property="og:image" content="../assets/brand/og.jpg" />
+  <meta property="og:image" content="https://beston.dgp-link.com/assets/brand/og.jpg" />
+  <meta property="og:url" content="https://beston.dgp-link.com/propuesta/" />
+  <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="../assets/css/beston.css" />
   <style>
@@ -413,7 +415,7 @@
           <div class="box rv" style="--d:.16s"><h3><span data-l="en">Paid directly to providers (not by us)</span><span data-l="es">Se paga directo a los proveedores (no a nosotros)</span></h3><ul>
             <li><span data-l="en">Stripe fees per payment (approx. 1.5% + €0.25 for EU cards)</span><span data-l="es">Comisión de Stripe por pago (aprox. 1,5% + 0,25 € en tarjetas UE)</span></li>
             <li><span data-l="en">AI usage, usually €10–30 per month</span><span data-l="es">Uso de la IA, normalmente 10–30 € al mes</span></li>
-            <li><span data-l="en">Optional hosting, backups and support plan by DGP: $25/month or $145/year</span><span data-l="es">Plan opcional de hosting, copias y soporte de DGP: $25/mes o $145/año</span></li></ul></div>
+            <li><span data-l="en">Optional hosting, backups and support plan by DGP: $35/month or $175/year</span><span data-l="es">Plan opcional de hosting, copias y soporte de DGP: $35/mes o $175/año</span></li></ul></div>
         </div>
       </div>
     </div>
@@ -459,7 +461,7 @@
         <h3 style="font-size:22px;margin-bottom:16px"><span data-l="en">Accept the proposal</span><span data-l="es">Aceptar la propuesta</span></h3>
         <label class="fld"><span><span data-l="en">Your name</span><span data-l="es">Tu nombre</span></span><input name="n" value="Andrea Sanchez" required autocomplete="name" /></label>
         <label class="fld"><span><span data-l="en">Company</span><span data-l="es">Empresa</span></span><input name="c" value="BESTON Real Estate" required /></label>
-        <label class="opt"><input type="checkbox" name="host" /><span><b><span data-l="en">Add the hosting & support plan</span><span data-l="es">Añadir el plan de hosting y soporte</span></b><small><span data-l="en">$145/year (or $25/month). Backups, updates and priority help.</span><span data-l="es">$145/año (o $25/mes). Copias de seguridad, actualizaciones y ayuda prioritaria.</span></small></span></label>
+        <label class="opt"><input type="checkbox" name="host" /><span><b><span data-l="en">Add the hosting & support plan</span><span data-l="es">Añadir el plan de hosting y soporte</span></b><small><span data-l="en">$175/year (or $35/month). Backups, updates and priority help.</span><span data-l="es">$175/año (o $35/mes). Copias de seguridad, actualizaciones y ayuda prioritaria.</span></small></span></label>
         <label class="check"><input type="checkbox" name="ok" required /><span><span data-l="en">I have reviewed the proposal and accept the scope, the $1,200 price and the 7-day delivery.</span><span data-l="es">He revisado la propuesta y acepto el alcance, el precio de $1,200 y la entrega en 7 días.</span></span></label>
         <p class="form-err" id="accerr" role="alert"></p>
         <button class="btn btn--gold btn--lg btn--block" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4l-4.5 1.1Z"/></svg><span data-l="en">Accept by WhatsApp</span><span data-l="es">Aceptar por WhatsApp</span></button>
@@ -502,8 +504,8 @@
       if (bad.length) { bad.forEach((x) => x.classList.add("is-bad")); $("#accerr").textContent = es ? "Completa tu nombre y marca la casilla de aceptación." : "Add your name and tick the acceptance box."; bad[0].focus(); return; }
       $("#accerr").textContent = "";
       const text = es
-        ? `Hola DGP Global Group, soy ${f.n.value} de ${f.c.value}. Acepto la propuesta de la plataforma BESTON: $1,200 USD, entrega en 7 días${f.host.checked ? ", con el plan de hosting y soporte ($145/año)" : ""}. Por favor envíenme la factura del primer 50% ($600).`
-        : `Hello DGP Global Group, this is ${f.n.value} from ${f.c.value}. I accept the BESTON platform proposal: $1,200 USD, 7-day delivery${f.host.checked ? ", with the hosting & support plan ($145/year)" : ""}. Please send me the invoice for the first 50% ($600).`;
+        ? `Hola DGP Global Group, soy ${f.n.value} de ${f.c.value}. Acepto la propuesta de la plataforma BESTON: $1,200 USD, entrega en 7 días${f.host.checked ? ", con el plan de hosting y soporte ($175/año)" : ""}. Por favor envíenme la factura del primer 50% ($600).`
+        : `Hello DGP Global Group, this is ${f.n.value} from ${f.c.value}. I accept the BESTON platform proposal: $1,200 USD, 7-day delivery${f.host.checked ? ", with the hosting & support plan ($175/year)" : ""}. Please send me the invoice for the first 50% ($600).`;
       window.open(`https://wa.me/12398231738?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
   })();
