@@ -1,6 +1,6 @@
 # BESTON design system
 
-The platform demo (`/`, `/search`, `/property`, `/checkout`, `/dashboard`) and the proposal (`/propuesta`) share one system in `assets/css/beston.css`.
+The platform demo (`/`, `/search`, `/property`, `/checkout`, `/admin`) and the proposal (`/proposal`) share one system in `assets/css/beston.css`.
 
 ## Color
 - Brown `#3D1B11` (brand, buttons, prices), deep brown `#2A120B` (footer, demo bar), brown 3 `#5A2A1B`.
@@ -8,9 +8,9 @@ The platform demo (`/`, `/search`, `/property`, `/checkout`, `/dashboard`) and t
 - Ivory `#FBF8F3` page, sand `#F3ECE2` alternate sections, line `#E7DED3`, ink `#1F1510`, muted `#6F625A`, success `#1F7A52`.
 
 ## Type
-- Instrument Serif (self-hosted) for display headings and the wordmark; Inter Tight for UI and body.
+- Cormorant Garamond (self-hosted, 500/600 + italic) for display headings and the wordmark; Manrope (variable) for UI and body.
 - Display headings sentence case; no eyebrow/kicker labels above headings; emphasis by serif italic in brown/gold solid color, never gradient text.
-- Prices: Inter Tight 700, tabular numerals.
+- Prices: Manrope 700, tabular numerals.
 
 ## Components
 - Pills (radius 999px) for buttons, tabs and chips; cards radius 16px with soft offset shadow; panels radius 18–20px.

@@ -9,7 +9,7 @@ Lee también `CONTEXTO-DGP.md`, `PRODUCT.md` y `DESIGN.md`. Respóndele al dueñ
 - `search/` — resultados con filtros, mapa y comparador.
 - `property/?id=BST-1001` — ficha con galería, resumen IA, mapa y reserva.
 - `checkout/` — reserva y pago (modo demo, sin cobros reales).
-- `dashboard/` — panel de agencia (demo).
+- `admin/` — panel de agencia (demo, entra con cualquier correo).
 - `proposal/` — propuesta comercial EN/ES con planes y aceptación por WhatsApp.
 - `assets/js/data.js` (anuncios de ejemplo), `i18n.js` (EN/ES/DE/FR y monedas), `app.js` (cabecera, tarjetas, favoritos, comparador, asistente IA).
 
