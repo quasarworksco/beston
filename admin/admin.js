@@ -125,7 +125,7 @@
           ${NAV.slice(7).map(([k, n, ico]) => `<a href="#${k}" data-nav="${k}">${ico}${n}</a>`).join("")}
           <a href="../" target="_blank" rel="noopener">${I.ext}View website</a>
         </nav>
-        <div class="a-side__foot">Demo panel with sample data. Changes are saved in this browser only. <a href="../propuesta/">See the proposal</a></div>
+        <div class="a-side__foot">Demo panel with sample data. Changes are saved in this browser only. <a href="../proposal/">See the proposal</a></div>
       </aside>
       <div class="a-main">
         <header class="a-top">

@@ -10,7 +10,7 @@ Es una demo visual: los anuncios son datos de ejemplo, el pago es una simulació
 - `/property/?id=BST-1001` — ficha de la propiedad
 - `/checkout/` — reserva y pago (demo)
 - `/admin/` — panel de la agencia (demo, entra con cualquier correo)
-- `/propuesta/` — propuesta comercial EN/ES
+- `/proposal/` — propuesta comercial EN/ES
 
 ## Publicación
 GitHub Pages desde `main` (repositorio `quasarworksco/beston`), en https://beston.dgp-link.com. Todas las rutas son relativas.

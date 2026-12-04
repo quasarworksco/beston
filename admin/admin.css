@@ -39,7 +39,7 @@
 
 .a-view { padding: 28px; max-width: 1440px; }
 .a-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 22px; }
-.a-head h1 { font-family: var(--serif); font-weight: 400; font-size: 38px; letter-spacing: -.01em; }
+.a-head h1 { font-family: var(--serif); font-weight: 400; font-size: 38px; letter-spacing: 0; }
 .a-head p { margin: 6px 0 0; color: var(--tx-2); }
 .a-head__act { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -220,7 +220,7 @@
 .login__art div { position: relative; text-align: center; color: #fff; padding: 30px; }
 .login__art div img { width: 260px; margin: 0 auto 10px; }
 .login__art p { font-family: var(--serif); font-size: 24px; color: var(--gold-l); margin: 0; }
-.login form { align-self: center; justify-self: center; width: min(400px, 100% - 40px); }
+.login form { align-self: center; justify-self: center; width: 100%; max-width: 400px; padding: 0 20px; }
 .login h1 { font-family: var(--serif); font-weight: 400; font-size: 40px; margin-bottom: 8px; }
 .login p.muted { margin: 0 0 24px; }
 .login.is-out { animation: lo .5s var(--ease) forwards; }

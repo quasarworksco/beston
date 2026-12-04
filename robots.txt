@@ -1,6 +1,7 @@
 User-agent: *
 Disallow: /admin/
 Disallow: /checkout/
+Disallow: /proposal/
 Disallow: /propuesta/
 
 Sitemap: https://beston.dgp-link.com/sitemap.xml

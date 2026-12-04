@@ -225,7 +225,7 @@
     const langOpts = Object.entries(i.LANGS).map(([k, v]) => `<option value="${k}" ${k === i.lang ? "selected" : ""}>${v}</option>`).join("");
     const curOpts = Object.keys(i.CUR).map((k) => `<option value="${k}" ${k === i.cur ? "selected" : ""}>${i.CUR[k].s} ${k}</option>`).join("");
     el.innerHTML = `
-      <div class="demo-bar"><span>${ICON.spark}<span data-i="demo_bar"></span></span><a href="${url("propuesta/")}" data-i="demo_proposal"></a></div>
+      <div class="demo-bar"><span>${ICON.spark}<span data-i="demo_bar"></span></span><a href="${url("proposal/")}" data-i="demo_proposal"></a></div>
       <div class="hdr__in container">
         <a class="logo" href="${url("")}" aria-label="BESTON — home">
           <img src="${url("assets/brand/emblem.png")}" alt="" width="46" height="32" />
@@ -262,7 +262,7 @@
         </div>
         <div><h4 data-i="nav_rent"></h4>${dest.map((d) => `<a href="${url("search/?op=rent&area=" + d)}">${esc(areaName(d))}</a>`).join("")}</div>
         <div><h4 data-i="nav_buy"></h4>${["villa", "apartment", "penthouse", "house", "plot", "mansion"].map((ty) => `<a href="${url("search/?op=sale&type=" + ty)}">${typeName(ty)}</a>`).join("")}</div>
-        <div><h4>BESTON</h4><a href="${url("admin/")}" data-i="nav_list"></a><a href="${url("admin/")}" data-i="nav_dash"></a><a href="${url("propuesta/")}" data-i="demo_proposal"></a></div>
+        <div><h4>BESTON</h4><a href="${url("admin/")}" data-i="nav_list"></a><a href="${url("admin/")}" data-i="nav_dash"></a><a href="${url("proposal/")}" data-i="demo_proposal"></a></div>
       </div>
       <div class="container ftr__bottom"><p>© 2026 BESTON Real Estate · beston.es</p><p><span data-i="footer_demo"></span> Diseñado por <a href="https://dgpglobalgroup.com" target="_blank" rel="noopener" style="display:inline;padding:0;text-decoration:underline">DGP Global Group</a></p></div>`;
   }
@@ -468,6 +468,25 @@
     return [a.lat + Math.sin(n * 2.1) * 0.006, a.lng + Math.cos(n * 1.7) * 0.008];
   }
 
+  /* ---------- reveal on scroll (cards float in) ---------- */
+  const RV_SEL = ".section__head, .grid > .card, .dest > *, .how article, .owner, .trust li, .ftr__grid > *";
+  const rvIO = "IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); rvIO.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" })
+    : null;
+  function reveal() {
+    if (!rvIO) return;
+    $$(RV_SEL).forEach((el) => {
+      if (el.dataset.rv || el.closest(".results")) return;
+      el.dataset.rv = "1";
+      const sibs = el.parentElement ? [...el.parentElement.children].filter((c) => c.matches(RV_SEL)) : [];
+      el.style.setProperty("--d", Math.min(sibs.indexOf(el), 6) * 0.07 + "s");
+      el.classList.add("rv");
+      rvIO.observe(el);
+    });
+  }
+  let rvT;
+  if (rvIO) new MutationObserver(() => { clearTimeout(rvT); rvT = setTimeout(reveal, 30); }).observe(document.documentElement, { childList: true, subtree: true });
+
   /* ---------- init ---------- */
   const renderers = [];
   function rerender() {
@@ -493,6 +512,7 @@
       chat();
       i.apply();
       cmpBar();
+      reveal();
     },
     rerender,
   };

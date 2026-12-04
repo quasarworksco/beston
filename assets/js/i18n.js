@@ -13,7 +13,7 @@
       t_apartment: "Apartment", t_penthouse: "Penthouse", t_house: "House", t_villa: "Villa", t_plot: "Plot", t_mansion: "Mansion",
       op_rent: "For rent", op_sale: "For sale", per_month: "/month",
       feat_title: "Featured properties", feat_sub: "Hand-picked homes, verified by our team.", see_all: "See all",
-      dest_title: "Explore by destination", dest_props: "properties",
+      dest_title: "Explore by destination", dest_props: "properties", dest_prop: "property",
       how_title: "How BESTON works", how_1t: "Search & compare", how_1d: "Advanced filters, map search and side-by-side comparison of up to 3 properties.",
       how_2t: "Reserve online", how_2d: "Reserve a rental or a property for sale in minutes, with clear deposits and no surprises.",
       how_3t: "Pay securely", how_3d: "Card, Apple Pay, Google Pay or bank transfer — protected by Stripe and 3-D Secure.",
@@ -53,7 +53,7 @@
       t_apartment: "Apartamento", t_penthouse: "Ático", t_house: "Casa", t_villa: "Villa", t_plot: "Parcela", t_mansion: "Mansión",
       op_rent: "En alquiler", op_sale: "En venta", per_month: "/mes",
       feat_title: "Propiedades destacadas", feat_sub: "Seleccionadas y verificadas por nuestro equipo.", see_all: "Ver todas",
-      dest_title: "Explora por destino", dest_props: "propiedades",
+      dest_title: "Explora por destino", dest_props: "propiedades", dest_prop: "propiedad",
       how_title: "Cómo funciona BESTON", how_1t: "Busca y compara", how_1d: "Filtros avanzados, búsqueda en el mapa y comparación de hasta 3 propiedades.",
       how_2t: "Reserva online", how_2d: "Reserva un alquiler o una propiedad en venta en minutos, con depósitos claros y sin sorpresas.",
       how_3t: "Paga seguro", how_3d: "Tarjeta, Apple Pay, Google Pay o transferencia — protegido por Stripe y 3-D Secure.",
@@ -93,7 +93,7 @@
       t_apartment: "Wohnung", t_penthouse: "Penthouse", t_house: "Haus", t_villa: "Villa", t_plot: "Grundstück", t_mansion: "Anwesen",
       op_rent: "Zu vermieten", op_sale: "Zu verkaufen", per_month: "/Monat",
       feat_title: "Ausgewählte Immobilien", feat_sub: "Von unserem Team geprüft.", see_all: "Alle ansehen",
-      dest_title: "Nach Reiseziel entdecken", dest_props: "Immobilien",
+      dest_title: "Nach Reiseziel entdecken", dest_props: "Immobilien", dest_prop: "Immobilie",
       how_title: "So funktioniert BESTON", how_1t: "Suchen & vergleichen", how_1d: "Erweiterte Filter, Kartensuche und Vergleich von bis zu 3 Immobilien.",
       how_2t: "Online reservieren", how_2d: "Reservieren Sie eine Miet- oder Kaufimmobilie in Minuten — transparente Anzahlungen.",
       how_3t: "Sicher bezahlen", how_3d: "Karte, Apple Pay, Google Pay oder Überweisung — geschützt durch Stripe.",
@@ -133,7 +133,7 @@
       t_apartment: "Appartement", t_penthouse: "Penthouse", t_house: "Maison", t_villa: "Villa", t_plot: "Terrain", t_mansion: "Demeure",
       op_rent: "À louer", op_sale: "À vendre", per_month: "/mois",
       feat_title: "Biens en vedette", feat_sub: "Sélectionnés et vérifiés par notre équipe.", see_all: "Tout voir",
-      dest_title: "Explorer par destination", dest_props: "biens",
+      dest_title: "Explorer par destination", dest_props: "biens", dest_prop: "bien",
       how_title: "Comment fonctionne BESTON", how_1t: "Cherchez et comparez", how_1d: "Filtres avancés, recherche sur carte et comparaison de 3 biens.",
       how_2t: "Réservez en ligne", how_2d: "Réservez une location ou un bien à vendre en quelques minutes, sans surprises.",
       how_3t: "Payez en sécurité", how_3d: "Carte, Apple Pay, Google Pay ou virement — protégé par Stripe.",
@@ -172,7 +172,7 @@
   const LOCALE = { en: "en-GB", es: "es-ES", de: "de-DE", fr: "fr-FR" };
 
   const qs = new URLSearchParams(location.search);
-  let lang = qs.get("lang") || localStorage.getItem("bst_lang") || (navigator.language || "en").slice(0, 2);
+  let lang = qs.get("lang") || localStorage.getItem("bst_lang") || "en";
   if (!T[lang]) lang = "en";
   let cur = localStorage.getItem("bst_cur") || "EUR";
   if (!CUR[cur]) cur = "EUR";
