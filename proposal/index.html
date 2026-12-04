@@ -18,7 +18,7 @@
   <style>
     [data-lang="en"] [data-l="es"], [data-lang="es"] [data-l="en"] { display: none !important; }
     body { background: var(--ivory); }
-    .pbar { position: sticky; top: 0; z-index: 50; background: rgba(251,248,243,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+    .pbar { position: sticky; top: var(--dgp-trial-h, 0px); z-index: 50; background: rgba(251,248,243,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
     .pbar.is-s { border-color: var(--line); }
     .pbar .container { display: flex; align-items: center; gap: 14px; height: 68px; }
     .pbar nav { display: flex; gap: 4px; margin-left: 18px; }
@@ -510,5 +510,7 @@
     });
   })();
   </script>
+<!-- Aviso de periodo de prueba de DGP. Para quitarlo al activar el sitio: borra esta línea y assets/dgp-trial.js -->
+<script src="../assets/dgp-trial.js" data-expires="2026-12-06T23:59:59-04:00" data-site="beston" defer></script>
 </body>
 </html>
