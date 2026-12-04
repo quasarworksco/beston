@@ -1,931 +1,511 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en" data-lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Propuesta: Renovación del sitio web | JP Real Estate</title>
-  <meta name="description" content="Propuesta comercial de DGP Global Group para la renovación del sitio web de JP Real Estate." />
-  <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#0a0a0a" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Propuesta: Renovación del sitio web de JP Real Estate" />
-  <meta property="og:description" content="Preparada por DGP Global Group. Renovación del sitio web + hosting." />
-  <meta property="og:url" content="https://jprealstate.com/propuesta/" />
-  <meta property="og:image" content="https://jprealstate.com/assets/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BESTON · Platform proposal by DGP Global Group</title>
+  <meta name="description" content="Proposal for BESTON Real Estate (Marbella): an international platform to search, compare, reserve and pay online for rentals and properties for sale. $1,200, delivered in 7 days." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#2a120b" />
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
+  <meta property="og:title" content="BESTON · Platform proposal" />
+  <meta property="og:description" content="Live demo + proposal: search, compare, reserve and pay online. $1,200 · 7 days." />
+  <meta property="og:image" content="../assets/brand/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Propuesta: Renovación del sitio web de JP Real Estate" />
-  <meta name="twitter:description" content="Preparada por DGP Global Group. Renovación del sitio web + hosting." />
-  <meta name="twitter:image" content="https://jprealstate.com/assets/og-image.jpg" />
-
-  <link rel="icon" type="image/png" href="../assets/icon.png" />
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/inter-tight-latin.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="../assets/fonts/instrument-serif-italic-latin.woff2" crossorigin />
+  <link rel="stylesheet" href="../assets/css/beston.css" />
   <style>
-    @font-face { font-family: "Inter Tight"; font-style: normal; font-weight: 300 700; font-display: swap; src: url("../assets/fonts/inter-tight-latin.woff2") format("woff2"); }
-    @font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("../assets/fonts/instrument-serif-italic-latin.woff2") format("woff2"); }
+    [data-lang="en"] [data-l="es"], [data-lang="es"] [data-l="en"] { display: none !important; }
+    body { background: var(--ivory); }
+    .pbar { position: sticky; top: 0; z-index: 50; background: rgba(251,248,243,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid transparent; transition: border-color .3s; }
+    .pbar.is-s { border-color: var(--line); }
+    .pbar .container { display: flex; align-items: center; gap: 14px; height: 68px; }
+    .pbar nav { display: flex; gap: 4px; margin-left: 18px; }
+    .pbar nav a { text-decoration: none; padding: 8px 12px; border-radius: 999px; font-size: 14.5px; font-weight: 500; }
+    .pbar nav a:hover { background: var(--sand); }
+    .pbar__r { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+    .langsw { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--sand); }
+    .langsw button { border: 0; background: none; padding: 7px 12px; border-radius: 999px; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--muted); }
+    .langsw button[aria-pressed="true"] { background: #fff; color: var(--brown); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
 
-    :root {
-      --black: #0a0a0a; --white: #fff; --paper: #f3f3f2; --grey: #8b8b8b; --grey-d: #5c5c5c;
-      --line: rgba(10,10,10,.12); --line-l: rgba(255,255,255,.16);
-      --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-      --serif: "Instrument Serif", "Times New Roman", serif;
-      --ease: cubic-bezier(.22,1,.36,1); --ease-io: cubic-bezier(.76,0,.24,1);
-      --gutter: clamp(16px, 3.4vw, 56px); --radius: 6px;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
-    body { margin: 0; font-family: var(--sans); font-size: 16px; line-height: 1.6; color: var(--black); background: var(--white); -webkit-font-smoothing: antialiased; }
-    img { display: block; max-width: 100%; height: auto; }
-    a { color: inherit; text-decoration: none; }
-    em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-    .container { max-width: 1240px; margin: 0 auto; padding: 0 var(--gutter); }
-    .label { margin: 0 0 22px; font-size: 13px; font-weight: 500; text-transform: uppercase; color: var(--grey-d); }
-    .label--light { color: rgba(255,255,255,.55); }
-    .h2 { font-weight: 500; font-size: clamp(38px, 5vw, 76px); line-height: .96; letter-spacing: -.045em; margin: 0 0 24px; }
-    .h2 em { letter-spacing: -.02em; }
-    .sub { color: var(--grey-d); font-size: 18px; max-width: 58ch; margin: 0; }
-    section { padding: clamp(90px, 11vw, 160px) 0; }
+    .cover { position: relative; overflow: hidden; background: var(--brown-2); color: #fff; padding: 90px 0 0; }
+    .cover::before { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 80% 0%, rgba(201,151,63,.28), transparent 60%), radial-gradient(50% 50% at 0% 100%, rgba(90,42,27,.9), transparent 70%); }
+    .cover .container { position: relative; }
+    .cover__brand { display: flex; align-items: center; gap: 16px; margin-bottom: 34px; color: rgba(255,255,255,.75); font-size: 15px; }
+    .cover__brand img { width: 170px; }
+    .cover h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 7vw, 96px); line-height: .98; letter-spacing: -.02em; max-width: 13ch; }
+    .cover h1 em { color: var(--gold-l); }
+    .cover__lead { font-size: clamp(17px, 1.7vw, 21px); max-width: 58ch; color: rgba(255,255,255,.82); margin: 26px 0 34px; }
+    .cover__cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn--line { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.35); }
+    .btn--line:hover { border-color: #fff; }
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border-top: 1px solid rgba(255,255,255,.14); }
+    .facts div { padding: 22px 22px 26px 0; }
+    .facts div + div { padding-left: 22px; border-left: 1px solid rgba(255,255,255,.14); }
+    .facts small { display: block; color: rgba(255,255,255,.6); font-size: 13px; }
+    .facts b { display: block; font-size: 22px; margin-top: 4px; font-weight: 600; letter-spacing: -.01em; }
+    .facts b.big { font-family: var(--serif); font-weight: 400; font-size: 40px; color: var(--gold-l); line-height: 1; }
+    .cover__shot { position: relative; margin-top: 10px; display: grid; grid-template-columns: 1fr 230px; gap: 20px; align-items: end; transform: translateY(70px); }
+    .frame { border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.45); background: #fff; border: 1px solid rgba(255,255,255,.18); }
+    .frame__bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #f1ebe3; }
+    .frame__bar i { width: 9px; height: 9px; border-radius: 50%; background: #d8cdbf; }
+    .frame__bar span { margin-left: 10px; font-size: 12px; color: var(--muted); background: #fff; padding: 2px 10px; border-radius: 6px; }
+    .frame img, .phone img { width: 100%; height: auto; }
+    .phone { border-radius: 30px; overflow: hidden; border: 8px solid #120805; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+    .after-cover { padding-top: 140px; }
 
-    /* buttons */
-    .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; height: 56px; padding: 0 26px; border-radius: 999px; border: 1px solid transparent; font: 500 15px/1 var(--sans); cursor: pointer; overflow: hidden; isolation: isolate; transition: color .5s var(--ease), border-color .5s, transform .4s var(--ease); }
-    .btn::before { content: ""; position: absolute; left: 50%; top: 100%; width: 170%; aspect-ratio: 1; border-radius: 50%; background: var(--fill); transform: translate(-50%, 0) scale(0); z-index: -1; transition: transform .7s var(--ease-io); }
-    .btn:hover::before, .btn:focus-visible::before { transform: translate(-50%, -50%) scale(1); }
-    .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .btn--light { background: var(--white); color: var(--black); --fill: #dcdcdc; }
-    .btn--outline { color: var(--white); border-color: rgba(255,255,255,.4); --fill: var(--white); }
-    .btn--outline:hover { color: var(--black); }
-    .btn--dark { background: var(--black); color: var(--white); --fill: #2c2c2c; }
-    .btn--wa { background: #25d366; color: #06301a; --fill: #1fb457; }
-    .btn--wa svg { fill: currentColor; stroke: none; width: 20px; height: 20px; }
-    .btn[disabled] { opacity: .45; cursor: not-allowed; }
+    .lede { font-size: clamp(19px, 2vw, 24px); line-height: 1.45; max-width: 60ch; color: var(--ink); }
+    .lede strong { color: var(--brown); }
+    .sec { padding: 90px 0; }
+    .sec--sand { background: var(--sand); }
+    .sec--dark { background: var(--brown-2); color: #fff; }
+    .sec__head { max-width: 760px; margin-bottom: 40px; }
+    .sec__head p { color: var(--muted); font-size: 17.5px; margin: 14px 0 0; }
+    .sec--dark .sec__head p { color: rgba(255,255,255,.72); }
+    .sec--dark .h2 em { color: var(--gold-l); }
 
-    /* top bar */
-    .bar { position: fixed; inset: 0 0 auto 0; z-index: 50; height: 70px; display: flex; align-items: center; gap: 18px; padding: 0 var(--gutter); color: var(--white); transition: background .4s, box-shadow .4s; }
-    .bar.is-solid { background: rgba(10,10,10,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
-    .bar__brand { display: flex; align-items: center; gap: 14px; margin-right: auto; font-weight: 600; font-size: 15px; }
-    .bar__brand img { height: 32px; width: auto; }
-    .bar__brand span { padding-left: 14px; border-left: 1px solid rgba(255,255,255,.4); }
-    .bar__brand small { font-weight: 400; color: rgba(255,255,255,.6); margin-left: 6px; }
-    .bar a.bar__link { font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.5); transition: background .3s, color .3s; }
-    .bar a.bar__link:hover { background: var(--white); color: var(--black); }
-    .bar button.bar__link { font: 500 14px var(--sans); padding: 10px 18px; border-radius: 999px; background: var(--white); color: var(--black); border: 0; cursor: pointer; }
+    /* demo gallery */
+    .demo { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .demo a { text-decoration: none; display: flex; flex-direction: column; gap: 12px; grid-column: span 4; }
+    .demo a.w8 { grid-column: span 8; }
+    .demo a.w6 { grid-column: span 6; }
+    .demo .frame { transition: transform .5s var(--ease), box-shadow .5s; box-shadow: var(--shadow); border-color: var(--line); }
+    .demo a:hover .frame { transform: translateY(-4px); box-shadow: var(--shadow-l); }
+    .demo img { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+    .demo b { font-size: 17px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+    .demo b svg { font-size: 18px; color: var(--gold-d); }
+    .demo span { color: var(--muted); font-size: 15px; margin-top: -6px; }
 
-    /* hero */
-    .hero { position: relative; min-height: 100vh; min-height: 100svh; padding: 140px 0 60px; color: var(--white); background: var(--black); overflow: hidden; display: flex; align-items: flex-end; }
-    .hero__bg { position: absolute; inset: 0; }
-    .hero__bg img { width: 100%; height: 100%; object-fit: cover; opacity: .38; transform: scale(1.15); animation: heroIn 2.4s var(--ease) forwards; }
-    @keyframes heroIn { to { transform: scale(1); } }
-    .hero__bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,10,.6), rgba(10,10,10,.3) 40%, rgba(10,10,10,.95)); }
-    .hero .container { position: relative; width: 100%; }
-    .hero h1 { margin: 0 0 26px; font-weight: 500; font-size: clamp(46px, 8.2vw, 136px); line-height: .92; letter-spacing: -.055em; max-width: 13ch; }
-    .hero h1 em { letter-spacing: -.03em; }
-    .hero__lead { max-width: 560px; font-size: 18px; color: rgba(255,255,255,.78); margin: 0 0 36px; }
-    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 64px; }
-    .meta { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line-l); }
-    .meta div { padding: 22px 22px 0 0; }
-    .meta div + div { padding-left: 22px; border-left: 1px solid var(--line-l); }
-    .meta small { display: block; font-size: 12px; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 6px; }
-    .meta strong { font-weight: 500; font-size: 18px; letter-spacing: -.02em; line-height: 1.3; display: block; }
-    .hero [data-in] { opacity: 0; transform: translateY(40px); animation: rise 1.2s var(--ease) forwards; animation-delay: var(--d, 0s); }
-    @keyframes rise { to { opacity: 1; transform: none; } }
+    /* checklist */
+    .req { width: 100%; border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); }
+    .req th, .req td { text-align: left; padding: 16px 20px; border-bottom: 1px solid var(--line); vertical-align: top; font-size: 15.5px; }
+    .req thead th { background: var(--brown); color: #fff; font-weight: 600; font-size: 14px; }
+    .req tbody th { font-weight: 600; width: 30%; }
+    .req td:last-child { width: 120px; }
+    .req tr:last-child th, .req tr:last-child td { border-bottom: 0; }
+    .tick { display: inline-flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 700; font-size: 14px; }
+    .tick svg { font-size: 18px; }
 
-    /* reveal */
-    .js .rv { opacity: 0; transform: translateY(46px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); transition-delay: var(--d, 0s); }
-    .js .rv.is-in { opacity: 1; transform: none; }
+    /* references */
+    .refs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: rgba(255,255,255,.12); border-radius: 18px; overflow: hidden; }
+    .refs article { background: var(--brown-2); padding: 30px; }
+    .refs h3 { font-family: var(--serif); font-weight: 400; font-size: 32px; margin-bottom: 4px; }
+    .refs h3 + p { color: var(--gold-l); font-size: 14px; margin: 0 0 16px; }
+    .refs ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 9px; }
+    .refs li { display: flex; gap: 10px; font-size: 15px; color: rgba(255,255,255,.86); }
+    .refs li svg { color: var(--gold-l); margin-top: 4px; }
+    .gap { margin-top: 26px; border: 1px solid rgba(232,196,124,.4); border-radius: 18px; padding: 26px 30px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .gap h3 { font-size: 18px; margin-bottom: 10px; }
+    .gap ul { margin: 0; padding-left: 18px; color: rgba(255,255,255,.82); display: grid; gap: 6px; font-size: 15px; }
 
-    /* before / after */
-    .ba { position: relative; margin-top: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 16 / 10; background: var(--paper); box-shadow: 0 40px 80px -40px rgba(0,0,0,.45); user-select: none; touch-action: pan-y; }
-    .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none; }
-    .ba__after { clip-path: inset(0 0 0 var(--pos, 50%)); }
-    .ba__handle { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 2px; background: var(--white); transform: translateX(-1px); pointer-events: none; box-shadow: 0 0 20px rgba(0,0,0,.4); }
-    .ba__handle::after { content: "⟷"; position: absolute; top: 50%; left: 50%; width: 56px; height: 56px; border-radius: 50%; background: var(--white); color: var(--black); display: grid; place-items: center; font-size: 22px; transform: translate(-50%, -50%); box-shadow: 0 10px 30px rgba(0,0,0,.35); }
-    .ba__tag { position: absolute; top: 18px; padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; background: rgba(10,10,10,.75); color: var(--white); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); pointer-events: none; }
-    .ba__tag--l { left: 18px; } .ba__tag--r { right: 18px; background: var(--white); color: var(--black); }
-    .ba input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
-    .ba input:focus-visible + .ba__handle::after { outline: 3px solid var(--black); outline-offset: 3px; }
-    .ba__hint { text-align: center; color: var(--grey); font-size: 14px; margin: 14px 0 0; }
+    /* modules */
+    .mods { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 56px; }
+    .mod { padding: 26px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 52px 1fr; gap: 16px; }
+    .mod__ic { width: 52px; height: 52px; border-radius: 14px; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; color: var(--gold-d); font-size: 24px; }
+    .mod h3 { font-size: 19px; margin-bottom: 8px; }
+    .mod ul { margin: 0; padding-left: 18px; color: var(--muted); display: grid; gap: 4px; font-size: 15px; }
 
-    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 56px; }
-    .compare__col { padding: 34px; border-radius: var(--radius); }
-    .compare__col--old { background: var(--paper); }
-    .compare__col--new { background: var(--black); color: var(--white); }
-    .compare h3 { margin: 0 0 18px; font-size: 22px; font-weight: 500; letter-spacing: -.03em; }
-    .compare ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-    .compare li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15.5px; }
-    .compare__col--old li { color: var(--grey-d); }
-    .compare__col--old li::before { content: "—"; color: var(--grey); }
-    .compare__col--new li::before { content: "✓"; font-weight: 700; }
+    /* timeline */
+    .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; counter-reset: d; }
+    .day { background: #fff; border-radius: 16px; padding: 20px 18px; box-shadow: var(--shadow); position: relative; }
+    .day::before { counter-increment: d; content: counter(d); font-family: var(--serif); font-size: 46px; line-height: 1; color: var(--gold-d); display: block; margin-bottom: 10px; }
+    .day h3 { font-size: 15.5px; margin-bottom: 6px; }
+    .day p { margin: 0; font-size: 14px; color: var(--muted); }
+    .day--go { background: var(--brown); color: #fff; }
+    .day--go::before { color: var(--gold-l); }
+    .day--go p { color: rgba(255,255,255,.75); }
+    .days-note { margin-top: 18px; color: var(--muted); font-size: 15px; }
 
-    /* section-by-section comparison */
-    .cmp { margin-top: 48px; }
-    .cmp__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 18px; }
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tab, .mode__btn { font: 500 14.5px var(--sans); padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--white); color: var(--black); cursor: pointer; transition: background .3s, color .3s, border-color .3s, box-shadow .3s; }
-    .tab:hover, .mode__btn:hover { border-color: var(--black); }
-    .tab.is-active { background: var(--black); color: var(--white); border-color: var(--black); }
-    .mode { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--paper); }
-    .mode__btn { border: 0; background: transparent; padding: 9px 16px; }
-    .mode__btn.is-active { background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,.1); }
-    .mode__btn[disabled] { opacity: .35; cursor: not-allowed; }
-    .cmp__note { margin: 0 0 22px; color: var(--grey-d); font-size: 15.5px; max-width: 80ch; min-height: 3.2em; }
-    .stage .duo, .stage .ba, .stage .phones { display: none; }
-    .stage[data-mode="slide"] .ba { display: block; }
-    .stage[data-mode="duo"] .duo, .stage[data-mode="movil"] .phones { display: grid; }
-    .duo { grid-template-columns: 1fr 1fr; gap: 20px; }
-    .shot { margin: 0; }
-    .shot figcaption { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; margin-bottom: 10px; }
-    .pill { font-size: 12px; font-weight: 600; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: var(--paper); color: var(--grey-d); }
-    .pill--new { background: var(--black); color: var(--white); }
-    .shot__frame { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 60px -35px rgba(0,0,0,.45); background: var(--paper); }
-    .stage img[data-before], .stage img[data-after] { transition: opacity .3s ease; }
-    .stage.is-swapping img[data-before], .stage.is-swapping img[data-after] { opacity: 0; }
-    .phones { grid-template-columns: 1fr 1fr; gap: 28px; max-width: 700px; margin: 0 auto; }
-    .phones .phone { width: 100%; max-width: 300px; }
-    .phones figcaption { justify-content: center; }
+    /* investment */
+    .inv { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; align-items: start; }
+    .bill { background: #fff; border-radius: 22px; box-shadow: var(--shadow-l); overflow: hidden; }
+    .bill__head { padding: 30px 32px 24px; border-bottom: 1px solid var(--line); }
+    .bill__head p { margin: 6px 0 0; color: var(--muted); }
+    .bill__row { display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 18px 32px; border-bottom: 1px solid var(--line); }
+    .bill__row b { display: block; font-size: 16px; }
+    .bill__row small { color: var(--muted); font-size: 14px; }
+    .bill__row > span { font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
+    .bill__tot { display: flex; justify-content: space-between; align-items: flex-end; padding: 26px 32px 30px; background: var(--brown); color: #fff; }
+    .bill__tot small { display: block; color: rgba(255,255,255,.65); font-size: 14px; }
+    .bill__tot strong { font-family: var(--serif); font-weight: 400; font-size: 76px; line-height: .9; color: var(--gold-l); letter-spacing: -.02em; }
+    .bill__tot strong span { font-family: var(--sans); font-size: 16px; color: rgba(255,255,255,.65); margin-left: 6px; letter-spacing: 0; }
+    .side { display: grid; gap: 16px; }
+    .box { background: #fff; border-radius: 18px; padding: 24px 26px; border: 1px solid var(--line); }
+    .box h3 { font-size: 17px; margin-bottom: 12px; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .split div { border-radius: 14px; background: var(--sand); padding: 16px; }
+    .split b { display: block; font-size: 26px; letter-spacing: -.02em; color: var(--brown); }
+    .split small { color: var(--muted); font-size: 13.5px; }
+    .box ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14.5px; color: var(--muted); }
+    .box ul b { color: var(--ink); font-weight: 600; }
 
-    /* includes */
-    .inc { background: var(--black); color: var(--white); }
-    .inc .sub { color: rgba(255,255,255,.62); }
-    .inc__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 60px; background: var(--line-l); border: 1px solid var(--line-l); border-radius: var(--radius); overflow: hidden; }
-    .inc__item { background: var(--black); padding: 34px 28px 30px; position: relative; transition: background .5s var(--ease); }
-    .inc__item:hover { background: #151515; }
-    .inc__item b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30px; color: rgba(255,255,255,.4); line-height: 1; margin-bottom: 26px; transition: color .4s; }
-    .inc__item:hover b { color: var(--white); }
-    .inc__item h3 { margin: 0 0 10px; font-size: 21px; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; }
-    .inc__item p { margin: 0; color: rgba(255,255,255,.6); font-size: 14.5px; }
-
-    /* preview */
-    .pv__grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 40px; align-items: center; margin-top: 56px; }
-    .browser { border-radius: 12px; overflow: hidden; background: #e9e9e9; box-shadow: 0 40px 80px -40px rgba(0,0,0,.45); }
-    .browser__top { height: 36px; display: flex; align-items: center; gap: 7px; padding: 0 14px; }
-    .browser__top i { width: 10px; height: 10px; border-radius: 50%; background: #c4c4c4; }
-    .browser__top span { margin-left: 14px; font-size: 12px; color: var(--grey-d); background: var(--white); padding: 3px 12px; border-radius: 999px; }
-    .phone { width: min(300px, 100%); margin: 0 auto; border-radius: 42px; padding: 10px; background: var(--black); box-shadow: 0 40px 80px -30px rgba(0,0,0,.5); }
-    .phone img { border-radius: 33px; width: 100%; }
-    .pv__links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
-
-    /* pricing */
-    .price { background: var(--paper); }
-    .price__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px; margin-top: 56px; align-items: start; }
-    .card { background: var(--white); border-radius: var(--radius); padding: clamp(24px, 3vw, 40px); border: 1px solid var(--line); }
-    .card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; text-transform: uppercase; color: var(--grey-d); }
-    .line-item { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--line); }
-    .line-item strong { font-size: 22px; font-weight: 500; letter-spacing: -.03em; }
-    .line-item span small { display: block; color: var(--grey); font-size: 14px; }
-    .line-item span { font-size: 18px; font-weight: 500; letter-spacing: -.02em; }
-    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 22px 0 10px; border: 0; padding: 0; }
-    .plans legend { font-size: 14px; font-weight: 600; text-transform: uppercase; color: var(--grey-d); margin-bottom: 12px; padding: 0; }
-    .plan { position: relative; cursor: pointer; }
-    .plan input { position: absolute; opacity: 0; pointer-events: none; }
-    .plan__box { display: block; height: 100%; padding: 22px; border-radius: var(--radius); border: 1.5px solid var(--line); background: var(--white); transition: border-color .3s, background .3s, color .3s, transform .4s var(--ease); }
-    .plan:hover .plan__box { border-color: var(--black); }
-    .plan input:checked + .plan__box { background: var(--black); color: var(--white); border-color: var(--black); }
-    .plan input:focus-visible + .plan__box { outline: 3px solid var(--black); outline-offset: 3px; }
-    .plan__name { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
-    .plan__radio { width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; flex: none; }
-    .plan input:checked + .plan__box .plan__radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
-    .plan__price { display: block; margin: 16px 0 4px; font-size: 44px; font-weight: 500; letter-spacing: -.05em; line-height: 1; }
-    .plan__price small { font-size: 16px; letter-spacing: 0; font-weight: 400; opacity: .7; }
-    .plan__note { font-size: 13.5px; opacity: .7; }
-    .plan__badge { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--paper); color: var(--black); }
-    .plan input:checked + .plan__box .plan__badge { background: var(--white); }
-    .incl { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 10px; }
-    .incl li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; font-size: 15px; }
-    .incl li::before { content: "✓"; font-weight: 700; }
-    .notinc { margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
-    .notinc h4 { margin: 0 0 10px; font-size: 14px; text-transform: uppercase; color: var(--grey-d); font-weight: 600; }
-    .notinc ul { margin: 0; padding-left: 18px; color: var(--grey-d); font-size: 14.5px; display: grid; gap: 6px; }
-
-    .summary { position: sticky; top: 96px; background: var(--black); color: var(--white); border: 0; }
-    .summary h3 { color: rgba(255,255,255,.55); }
-    .summary .line-item { border-color: var(--line-l); }
-    .summary .line-item span small { color: rgba(255,255,255,.5); }
-    .total { padding: 26px 0 8px; }
-    .total small { display: block; font-size: 13px; text-transform: uppercase; color: rgba(255,255,255,.55); }
-    .total__num { display: flex; align-items: flex-start; font-size: clamp(64px, 7vw, 104px); font-weight: 500; letter-spacing: -.06em; line-height: .95; font-variant-numeric: tabular-nums; }
-    .total__num sup { font-size: .35em; margin: .2em .08em 0 0; letter-spacing: 0; }
-    .total__num span.usd { font-size: .22em; letter-spacing: 0; margin: auto 0 .45em .4em; color: rgba(255,255,255,.55); }
-    .total__then { color: rgba(255,255,255,.7); font-size: 15px; margin: 6px 0 0; }
+    /* portfolio */
+    .port { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px; align-items: center; }
+    .port__imgs { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .port__imgs img { border-radius: 12px; box-shadow: var(--shadow); aspect-ratio: 4/3; object-fit: cover; object-position: top; width: 100%; }
+    .port__imgs img:first-child { grid-column: span 2; aspect-ratio: 16/8; }
+    .port ul { padding-left: 18px; color: var(--muted); }
 
     /* accept */
-    .accept { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line-l); }
-    .field { position: relative; margin-bottom: 18px; }
-    .field input { width: 100%; border: 0; border-bottom: 1px solid rgba(255,255,255,.3); background: transparent; color: var(--white); font: 500 17px var(--sans); padding: 24px 0 10px; outline: none; border-radius: 0; }
-    .field label { position: absolute; left: 0; top: 22px; color: rgba(255,255,255,.5); pointer-events: none; transform-origin: left; transition: transform .4s var(--ease), color .3s; }
-    .field input:focus + label, .field input:not(:placeholder-shown) + label { transform: translateY(-20px) scale(.78); color: var(--white); }
-    .field::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform .6s var(--ease); }
-    .field:focus-within::after { transform: scaleX(1); }
-    .field.has-error input { border-color: #ff6b5b; }
-    .check { display: grid; grid-template-columns: 22px 1fr; gap: 12px; align-items: start; font-size: 14.5px; color: rgba(255,255,255,.8); cursor: pointer; margin: 6px 0 22px; }
-    .check input { width: 20px; height: 20px; accent-color: var(--white); margin: 2px 0 0; cursor: pointer; }
-    .accept .btn { width: 100%; }
-    .accept__note { font-size: 13px; color: rgba(255,255,255,.5); text-align: center; margin: 12px 0 0; }
-    .accept__ok { text-align: center; font-weight: 600; font-size: 14px; margin-top: 10px; }
+    .accept { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .accept form { background: #fff; border-radius: 22px; padding: 30px; box-shadow: var(--shadow-l); color: var(--ink); }
+    .accept h2 em { color: var(--gold-l); }
+    .opt { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 14px; cursor: pointer; margin-bottom: 12px; }
+    .opt input { width: 18px; height: 18px; accent-color: var(--brown); margin-top: 3px; }
+    .opt b { display: block; }
+    .opt small { color: var(--muted); }
+    .opt:has(input:checked) { border-color: var(--brown); background: #fffaf0; }
+    .contact-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+    .contact-list a { display: inline-flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 600; }
+    .contact-list svg { color: var(--gold-l); font-size: 20px; }
+    .pfoot { background: #160a06; color: rgba(255,255,255,.6); padding: 28px 0; font-size: 14px; }
+    .pfoot .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+    .pfoot a { color: var(--gold-l); }
+    .rv { transition-duration: .9s; }
 
-    /* terms + footer */
-    .terms { padding: 70px 0; }
-    .terms__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; border-top: 1px solid var(--black); padding-top: 30px; }
-    .terms h4 { margin: 0 0 8px; font-size: 13px; text-transform: uppercase; color: var(--grey-d); font-weight: 600; }
-    .terms p { margin: 0; font-size: 15.5px; }
-    .foot { background: var(--black); color: rgba(255,255,255,.7); padding: clamp(70px, 9vw, 120px) 0 28px; }
-    .foot__big { font-size: clamp(44px, 7.4vw, 120px); font-weight: 500; letter-spacing: -.055em; line-height: .95; color: var(--white); margin: 0 0 40px; max-width: 14ch; }
-    .foot__big em { letter-spacing: -.03em; }
-    .foot__row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; padding-top: 26px; border-top: 1px solid var(--line-l); font-size: 14px; }
-    .foot__by { font-size: 15px; }
-    .foot__by a { color: var(--white); border-bottom: 1px solid rgba(255,255,255,.35); }
-    .foot__by a:hover { border-color: var(--white); }
-
-    /* mobile sticky total */
-    .mbar { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 40; display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 20px; border-radius: 999px; background: var(--black); color: var(--white); box-shadow: 0 20px 40px -10px rgba(0,0,0,.5); transform: translateY(150%); transition: transform .5s var(--ease); }
-    .mbar.is-visible { transform: none; }
-    .mbar small { display: block; font-size: 11px; text-transform: uppercase; color: rgba(255,255,255,.55); line-height: 1.2; }
-    .mbar strong { font-size: 22px; font-weight: 500; letter-spacing: -.03em; }
-    .mbar a { background: var(--white); color: var(--black); font-weight: 600; font-size: 14px; padding: 12px 18px; border-radius: 999px; white-space: nowrap; }
-
-    /* CRM section */
-    .crm { background: var(--black); color: var(--white); }
-    .crm .sub { color: rgba(255,255,255,.65); }
-    .crm__head { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
-    .crm__price { text-align: right; padding: 22px 26px; border-radius: var(--radius); border: 1px solid var(--line-l); }
-    .crm__price small, .crm__price span { display: block; font-size: 13px; color: rgba(255,255,255,.55); text-transform: uppercase; }
-    .crm__price strong { display: block; font-size: clamp(48px, 5vw, 72px); font-weight: 500; letter-spacing: -.05em; line-height: 1; margin: 6px 0; }
-    .flow { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line-l); border: 1px solid var(--line-l); border-radius: var(--radius); overflow: hidden; counter-reset: f; }
-    .flow li { position: relative; background: var(--black); padding: 26px 24px 28px; }
-    .flow li:not(:last-child)::after { content: "→"; position: absolute; right: -11px; top: 26px; z-index: 1; width: 22px; height: 22px; border-radius: 50%; background: var(--white); color: var(--black); display: grid; place-items: center; font-size: 12px; }
-    .flow b { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 30px; color: rgba(255,255,255,.4); line-height: 1; margin-bottom: 18px; }
-    .flow h3 { margin: 0 0 8px; font-size: 20px; font-weight: 500; letter-spacing: -.03em; }
-    .flow p { margin: 0; font-size: 14.5px; color: rgba(255,255,255,.62); }
-    .show { margin-top: 56px; }
-    .show__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .show__tab { font: 500 14.5px var(--sans); padding: 11px 18px; border-radius: 999px; border: 1px solid var(--line-l); background: transparent; color: rgba(255,255,255,.8); cursor: pointer; transition: background .3s, color .3s, border-color .3s; }
-    .show__tab:hover { border-color: var(--white); color: var(--white); }
-    .show__tab.is-active { background: var(--white); color: var(--black); border-color: var(--white); }
-    .show__stage { display: grid; grid-template-columns: 1.75fr 1fr; gap: 32px; align-items: center; }
-    .show__frame { border-radius: 12px; overflow: hidden; background: #1c1c1c; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.08); }
-    .show__frame .browser__top { background: #1c1c1c; }
-    .show__frame .browser__top i { background: #444; }
-    .show__frame .browser__top span { background: #2a2a2a; color: rgba(255,255,255,.7); }
-    .show__frame img { transition: opacity .3s ease; }
-    .show__frame.is-swapping img { opacity: 0; }
-    .show__info h3 { margin: 0 0 10px; font-size: 28px; font-weight: 500; letter-spacing: -.04em; }
-    .show__info p { margin: 0 0 18px; color: rgba(255,255,255,.7); }
-    .ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-    .ticks li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; }
-    .ticks li::before { content: "✓"; font-weight: 700; }
-    .crm .ticks li { color: rgba(255,255,255,.85); }
-    .crm__phones { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 28px; align-items: center; margin-top: 80px; }
-    .crm__phones-text h3 { margin: 0 0 10px; font-size: 28px; font-weight: 500; letter-spacing: -.04em; }
-    .crm__phones-text p { margin: 0 0 18px; color: rgba(255,255,255,.7); }
-    .crm .phone { background: #1c1c1c; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.1); }
-    .feat { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 80px; background: var(--line-l); border: 1px solid var(--line-l); border-radius: var(--radius); overflow: hidden; }
-    .feat__col { background: var(--black); padding: 28px 24px; }
-    .feat__col h3 { margin: 0 0 16px; font-size: 19px; font-weight: 500; letter-spacing: -.03em; }
-    .feat .ticks li { font-size: 14px; }
-    .crm__cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 48px; }
-    .crm__cta p { margin: 0 0 0 8px; font-size: 13.5px; color: rgba(255,255,255,.5); }
-
-    /* add-on */
-    .addon { display: block; cursor: pointer; margin: 4px 0 10px; }
-    .addon input { position: absolute; opacity: 0; pointer-events: none; }
-    .addon__box { display: grid; grid-template-columns: 24px 1fr auto; gap: 14px; align-items: center; padding: 18px; border-radius: var(--radius); border: 1.5px solid var(--line); transition: border-color .3s, background .3s; }
-    .addon:hover .addon__box { border-color: var(--black); }
-    .addon__check { width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid var(--black); display: grid; place-items: center; transition: background .2s; }
-    .addon input:checked + .addon__box { border-color: var(--black); background: var(--paper); }
-    .addon input:checked + .addon__box .addon__check { background: var(--black); }
-    .addon input:checked + .addon__box .addon__check::after { content: "✓"; color: var(--white); font-size: 13px; font-weight: 700; }
-    .addon input:focus-visible + .addon__box { outline: 3px solid var(--black); outline-offset: 3px; }
-    .addon b { display: block; font-size: 16px; font-weight: 600; }
-    .addon small { display: block; color: var(--grey-d); font-size: 13.5px; line-height: 1.4; margin-top: 2px; }
-    .addon strong { font-size: 22px; font-weight: 500; letter-spacing: -.03em; white-space: nowrap; }
-    .addon a { font-size: 13px; text-decoration: underline; }
-    .price h3.mt { margin-top: 26px; }
-    @media (max-width: 1000px) {
-      .crm__head, .show__stage { grid-template-columns: 1fr; }
-      .crm__price { text-align: left; }
-      .flow, .feat { grid-template-columns: 1fr 1fr; }
-      .flow li:nth-child(2)::after { display: none; }
-      .crm__phones { grid-template-columns: 1fr 1fr; }
-      .crm__phones-text { grid-column: 1 / -1; }
+    @media (max-width: 1080px) {
+      .pbar nav { display: none; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .facts div:nth-child(3) { padding-left: 0; border-left: 0; }
+      .demo a, .demo a.w8, .demo a.w6 { grid-column: span 6; }
+      .days { grid-template-columns: repeat(4, 1fr); }
+      .inv, .accept, .port, .mods { grid-template-columns: 1fr; }
+      .refs { grid-template-columns: 1fr; }
     }
-    @media (max-width: 680px) {
-      .flow, .feat { grid-template-columns: 1fr; }
-      .flow li:not(:last-child)::after { display: none; }
-      .crm__phones { gap: 14px; }
-      .show__tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--gutter) * -1) 18px; padding: 0 var(--gutter) 4px; scrollbar-width: none; }
-      .show__tab { white-space: nowrap; }
+    @media (max-width: 720px) {
+      .cover { padding-top: 54px; }
+      .cover__brand img { width: 130px; }
+      .cover__shot { grid-template-columns: 1fr; transform: translateY(50px); }
+      .cover__shot .phone { display: none; }
+      .after-cover { padding-top: 100px; }
+      .sec { padding: 64px 0; }
+      .demo a, .demo a.w8, .demo a.w6 { grid-column: span 12; }
+      .days { grid-template-columns: 1fr 1fr; }
+      .gap { grid-template-columns: 1fr; padding: 22px; }
+      .req thead { display: none; }
+      .req tr { display: grid; grid-template-columns: 1fr auto; border-bottom: 1px solid var(--line); }
+      .req tbody th { width: auto; grid-column: 1 / -1; padding-bottom: 4px; border: 0; }
+      .req td { border: 0; padding-top: 4px; }
+      .bill__row, .bill__head, .bill__tot { padding-left: 22px; padding-right: 22px; }
+      .bill__tot strong { font-size: 60px; }
+      .pbar__r .btn { display: none; }
     }
-
-    @media (max-width: 1000px) {
-      .meta { grid-template-columns: 1fr 1fr; }
-      .meta div:nth-child(3) { border-left: 0; padding-left: 0; }
-      .inc__grid { grid-template-columns: 1fr 1fr; }
-      .pv__grid, .price__grid { grid-template-columns: 1fr; }
-      .summary { position: static; }
-      .terms__grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 680px) {
-      .bar__brand span, .bar a.bar__link { display: none; }
-      .compare { grid-template-columns: 1fr; }
-      .duo { grid-template-columns: 1fr; gap: 26px; }
-      .phones { gap: 14px; }
-      .tabs { flex-wrap: nowrap; overflow-x: auto; margin: 0 calc(var(--gutter) * -1); padding: 0 var(--gutter) 4px; scrollbar-width: none; }
-      .tab { white-space: nowrap; }
-      .inc__grid { grid-template-columns: 1fr; }
-      .plans { grid-template-columns: 1fr; }
-      .ba__handle::after { width: 46px; height: 46px; }
-      .mbar { display: flex; }
-      .meta strong { font-size: 16px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
-      .js .rv { opacity: 1; transform: none; }
-    }
-    @media print {
-      .bar, .mbar, .hero__actions, .pv__links, .accept, .ba__hint, .ba input { display: none !important; }
-      .hero { min-height: auto; padding: 40px 0; }
-      .js .rv { opacity: 1 !important; transform: none !important; }
-      section { padding: 40px 0; break-inside: avoid; }
-      .summary { position: static; }
-    }
+    @media print { .pbar, .chat, .cmpbar { display: none !important; } .cover__shot { transform: none; } .after-cover { padding-top: 40px; } .rv { opacity: 1; transform: none; } }
   </style>
-  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-
-  <header class="bar">
-    <a href="../" class="bar__brand" aria-label="Ir al sitio de JP Real Estate">
-      <img src="../assets/logo-light.webp" alt="The Team · lpt realty" width="92" height="32" />
-      <span>JP Real Estate <small>· Propuesta</small></span>
-    </a>
-    <a href="../" class="bar__link" target="_blank" rel="noopener">Ver sitio nuevo ↗</a>
-    <button type="button" class="bar__link" onclick="window.print()">Guardar PDF</button>
+  <header class="pbar" id="pbar">
+    <div class="container">
+      <a class="logo" href="../" aria-label="BESTON demo"><img src="../assets/brand/emblem.png" alt="" width="40" height="28" /><span style="font-size:24px">BESTON</span></a>
+      <nav aria-label="Proposal">
+        <a href="#demo"><span data-l="en">Live demo</span><span data-l="es">Demo en vivo</span></a>
+        <a href="#scope"><span data-l="en">Scope</span><span data-l="es">Alcance</span></a>
+        <a href="#plan"><span data-l="en">7-day plan</span><span data-l="es">Plan de 7 días</span></a>
+        <a href="#investment"><span data-l="en">Investment</span><span data-l="es">Inversión</span></a>
+      </nav>
+      <div class="pbar__r">
+        <div class="langsw" role="group" aria-label="Language"><button type="button" data-sw="en" aria-pressed="true">EN</button><button type="button" data-sw="es" aria-pressed="false">ES</button></div>
+        <a class="btn btn--dark btn--sm" href="#accept"><span data-l="en">Accept proposal</span><span data-l="es">Aceptar propuesta</span></a>
+      </div>
+    </div>
   </header>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="hero__bg"><img src="../assets/hero-villa-1600.webp" alt="" /></div>
+  <section class="cover">
     <div class="container">
-      <p class="label label--light" data-in style="--d:.1s">Propuesta comercial</p>
-      <h1 data-in style="--d:.2s">Renovación del sitio web de <em>JP Real Estate.</em></h1>
-      <p class="hero__lead" data-in style="--d:.35s">Un sitio a la medida, moderno y rápido, que transmite la confianza y el profesionalismo de Paula y Juliana. Y, opcional, un sistema de agenda y embudo de ventas que convierte cada anuncio en una cita y cada cita en una venta.</p>
-      <div class="hero__actions" data-in style="--d:.45s">
-        <a href="#inversion" class="btn btn--light">Ver inversión <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        <a href="../" class="btn btn--outline" target="_blank" rel="noopener">Ver el sitio nuevo ↗</a>
+      <div class="cover__brand"><img src="../assets/brand/logo-on-dark.png" alt="BESTON" width="480" height="336" /></div>
+      <h1><span data-l="en">Your property platform, <em>already built.</em></span><span data-l="es">Tu plataforma inmobiliaria, <em>ya construida.</em></span></h1>
+      <p class="cover__lead">
+        <span data-l="en">We didn't send you a quote and a promise. We built BESTON first — with your logo, your areas and every feature you asked for — so you can click through the real thing before you decide.</span>
+        <span data-l="es">No te enviamos solo un presupuesto y una promesa. Primero construimos BESTON — con tu logo, tus zonas y cada función que pediste — para que pruebes la plataforma real antes de decidir.</span>
+      </p>
+      <div class="cover__cta">
+        <a class="btn btn--gold btn--lg" href="../" target="_blank" rel="noopener"><span data-l="en">Open the live demo</span><span data-l="es">Abrir la demo en vivo</span></a>
+        <a class="btn btn--line btn--lg" href="../admin/" target="_blank" rel="noopener"><span data-l="en">Open the admin panel</span><span data-l="es">Abrir el panel admin</span></a>
       </div>
-      <div class="meta" data-in style="--d:.55s">
-        <div><small>Preparada para</small><strong>JP Real Estate<br />Paula Chavez &amp; Juliana Osorio</strong></div>
-        <div><small>Preparada por</small><strong>DGP Global Group</strong></div>
-        <div><small>Estado</small><strong>Sitio terminado,<br />listo para publicar</strong></div>
-        <div><small>Inversión</small><strong>Sitio $165 · Sistema $185<br />+ hosting</strong></div>
+      <div class="facts">
+        <div><small><span data-l="en">Fixed price</span><span data-l="es">Precio cerrado</span></small><b class="big">$1,200</b></div>
+        <div><small><span data-l="en">Delivery</span><span data-l="es">Entrega</span></small><b><span data-l="en">7 days maximum</span><span data-l="es">7 días máximo</span></b></div>
+        <div><small><span data-l="en">Prepared for</span><span data-l="es">Preparada para</span></small><b>Andrea Sanchez<br /><span style="font-weight:400;font-size:16px;opacity:.75">BESTON Real Estate · Marbella</span></b></div>
+        <div><small><span data-l="en">Prepared by</span><span data-l="es">Preparada por</span></small><b>DGP Global Group<br /><span style="font-weight:400;font-size:16px;opacity:.75" data-date></span></b></div>
+      </div>
+      <div class="cover__shot">
+        <div class="frame"><div class="frame__bar"><i></i><i></i><i></i><span>beston.es</span></div><img src="img/shots/home.webp" alt="BESTON home page with Booking-style search and AI search" width="1600" height="1000" /></div>
+        <div class="phone"><img src="img/shots/home-m.webp" alt="BESTON on a phone" width="780" height="1688" /></div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 01 BEFORE / AFTER ============ -->
-  <section id="antes-despues">
+  <section class="after-cover sec" style="padding-bottom:40px">
     <div class="container">
-      <p class="label rv">01 — Antes y después</p>
-      <h2 class="h2 rv">De una plantilla genérica a un sitio con <em>identidad propia.</em></h2>
-      <p class="sub rv">Así se ve el sitio actual frente a la nueva versión, sección por sección. Elige una sección y arrastra el control para comparar.</p>
+      <p class="lede rv">
+        <span data-l="en">BESTON combines the <strong>booking flow of Booking.com</strong>, the <strong>search experience of Airbnb</strong> and the <strong>Costa del Sol expertise of Solvilla</strong> — for long-term rentals and properties for sale. Visitors from anywhere search in their language, compare, reserve and pay a secure deposit online. You manage everything from one panel.</span>
+        <span data-l="es">BESTON combina el <strong>flujo de reserva de Booking.com</strong>, la <strong>experiencia de búsqueda de Airbnb</strong> y el <strong>conocimiento de la Costa del Sol de Solvilla</strong> — para alquileres de larga duración y propiedades en venta. Visitantes de cualquier país buscan en su idioma, comparan, reservan y pagan un depósito seguro online. Tú lo gestionas todo desde un solo panel.</span>
+      </p>
+    </div>
+  </section>
 
-      <div class="cmp rv">
-        <div class="cmp__bar">
-          <div class="tabs" role="tablist" aria-label="Secciones">
-            <button type="button" role="tab" class="tab is-active" aria-selected="true" data-tab="inicio">Inicio</button>
-            <button type="button" role="tab" class="tab" aria-selected="false" data-tab="nosotros">Sobre nosotras</button>
-            <button type="button" role="tab" class="tab" aria-selected="false" data-tab="porque">Por qué nosotras</button>
-            <button type="button" role="tab" class="tab" aria-selected="false" data-tab="servicios">Servicios</button>
-            <button type="button" role="tab" class="tab" aria-selected="false" data-tab="contacto">Contacto</button>
-            <button type="button" role="tab" class="tab" aria-selected="false" data-tab="movil">En el celular</button>
-          </div>
-          <div class="mode" role="group" aria-label="Modo de comparación">
-            <button type="button" class="mode__btn is-active" data-mode="slide">Deslizar</button>
-            <button type="button" class="mode__btn" data-mode="duo">Lado a lado</button>
-          </div>
-        </div>
-
-        <p class="cmp__note" data-note>Antes: imagen con el texto incrustado y aviso de cookies tapando la portada. Después: portada a pantalla completa, título animado y botones directos para contactar y escribir por WhatsApp.</p>
-
-        <div class="stage" data-mode="slide">
-          <div class="ba" style="--pos:50%">
-            <img data-before src="img/ba/inicio-antes.webp" alt="Sitio actual: Inicio" width="1200" height="750" />
-            <img class="ba__after" data-after src="img/ba/inicio-despues.webp" alt="Sitio renovado: Inicio" width="1200" height="750" />
-            <span class="ba__tag ba__tag--l">Antes</span>
-            <span class="ba__tag ba__tag--r">Después</span>
-            <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después" />
-            <span class="ba__handle" aria-hidden="true"></span>
-          </div>
-
-          <div class="duo">
-            <figure class="shot">
-              <figcaption><span class="pill">Antes</span> Sitio actual</figcaption>
-              <div class="shot__frame"><img data-before src="img/ba/inicio-antes.webp" alt="Sitio actual: Inicio" width="1200" height="750" /></div>
-            </figure>
-            <figure class="shot">
-              <figcaption><span class="pill pill--new">Después</span> Sitio renovado</figcaption>
-              <div class="shot__frame"><img data-after src="img/ba/inicio-despues.webp" alt="Sitio renovado: Inicio" width="1200" height="750" /></div>
-            </figure>
-          </div>
-
-          <div class="phones">
-            <figure class="shot">
-              <figcaption><span class="pill">Antes</span> Sitio actual</figcaption>
-              <div class="phone"><img src="img/ba/movil-antes.webp" alt="Sitio actual en el celular" width="600" height="1298" loading="lazy" /></div>
-            </figure>
-            <figure class="shot">
-              <figcaption><span class="pill pill--new">Después</span> Sitio renovado</figcaption>
-              <div class="phone"><img src="img/ba/movil-despues.webp" alt="Sitio renovado en el celular" width="600" height="1298" loading="lazy" /></div>
-            </figure>
-          </div>
-        </div>
-        <p class="ba__hint" data-hint>← Arrastra para comparar →</p>
+  <!-- DEMO -->
+  <section class="sec" id="demo" style="padding-top:40px">
+    <div class="container">
+      <div class="sec__head rv">
+        <h2 class="h2"><span data-l="en">Click through it <em>today.</em></span><span data-l="es">Pruébala <em>hoy mismo.</em></span></h2>
+        <p><span data-l="en">Every screen below is live and works on phone and desktop. Listings are sample data; your real properties replace them at launch.</span><span data-l="es">Cada pantalla es real y funciona en celular y computadora. Los anuncios son de ejemplo; tus propiedades reales los reemplazan en el lanzamiento.</span></p>
       </div>
+      <div class="demo">
+        <a class="w8 rv" href="../search/?op=sale" target="_blank" rel="noopener"><div class="frame"><img src="img/shots/search.webp" alt="" loading="lazy" /></div><b><span data-l="en">Search with advanced filters</span><span data-l="es">Búsqueda con filtros avanzados</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></b><span><span data-l="en">Rent or buy, area, type, price histogram, beds, baths and 12 features — results update instantly.</span><span data-l="es">Alquiler o compra, zona, tipo, histograma de precios, dormitorios, baños y 12 características — los resultados cambian al instante.</span></span></a>
+        <a class="rv" style="--d:.08s" href="../search/?op=rent" target="_blank" rel="noopener"><div class="frame"><img src="img/shots/map.webp" alt="" loading="lazy" /></div><b><span data-l="en">Map search</span><span data-l="es">Búsqueda en el mapa</span></b><span><span data-l="en">Prices on the map, like Airbnb.</span><span data-l="es">Precios sobre el mapa, como Airbnb.</span></span></a>
+        <a class="rv" href="../property/?id=BST-1005" target="_blank" rel="noopener"><div class="frame"><img src="img/shots/property.webp" alt="" loading="lazy" /></div><b><span data-l="en">Property page</span><span data-l="es">Ficha de propiedad</span></b><span><span data-l="en">Gallery, AI summary, price insight, mortgage and tax calculator, map.</span><span data-l="es">Galería, resumen IA, análisis de precio, calculadora de hipoteca e impuestos, mapa.</span></span></a>
+        <a class="rv" style="--d:.08s" href="../checkout/?id=BST-1004&months=12" target="_blank" rel="noopener"><div class="frame"><img src="img/shots/checkout.webp" alt="" loading="lazy" /></div><b><span data-l="en">Reserve and pay online</span><span data-l="es">Reserva y pago online</span></b><span><span data-l="en">First month + deposit for rentals, reservation deposit for sales. Stripe.</span><span data-l="es">Primer mes + fianza en alquileres, depósito de reserva en ventas. Stripe.</span></span></a>
+        <a class="rv" style="--d:.16s" href="../search/?op=rent" target="_blank" rel="noopener"><div class="frame"><img src="img/shots/ai.webp" alt="" loading="lazy" /></div><b><span data-l="en">BESTON AI assistant</span><span data-l="es">Asistente BESTON IA</span></b><span><span data-l="en">Understands “2-bed in Puerto Banús, max €3,500” in any language.</span><span data-l="es">Entiende “2 dormitorios en Puerto Banús, máx. 3.500 €” en cualquier idioma.</span></span></a>
+        <a class="w6 rv" href="../search/" target="_blank" rel="noopener"><div class="frame"><img src="img/shots/compare.webp" alt="" loading="lazy" /></div><b><span data-l="en">Compare up to 3 properties</span><span data-l="es">Compara hasta 3 propiedades</span></b><span><span data-l="en">Price, €/m², size, features and energy rating side by side.</span><span data-l="es">Precio, €/m², superficie, características y certificado energético lado a lado.</span></span></a>
+        <a class="w6 rv" style="--d:.08s" href="../admin/" target="_blank" rel="noopener"><div class="frame"><img src="img/shots/admin.webp" alt="" loading="lazy" /></div><b><span data-l="en">Admin dashboard</span><span data-l="es">Panel de administración</span></b><span><span data-l="en">Revenue, reservations, visitors by country, funnel and activity.</span><span data-l="es">Ingresos, reservas, visitantes por país, embudo y actividad.</span></span></a>
+      </div>
+    </div>
+  </section>
 
-      <div class="compare">
-        <div class="compare__col compare__col--old rv">
-          <h3>Sitio actual</h3>
-          <ul>
-            <li>Plantilla genérica del constructor de sitios</li>
-            <li>Diseño plano, sin animaciones ni identidad visual propia</li>
-            <li>Pocas secciones y títulos repetidos</li>
-            <li>Formulario de contacto básico</li>
-            <li>Aviso de cookies que tapa el contenido al entrar</li>
-          </ul>
+  <!-- REQUIREMENTS -->
+  <section class="sec sec--sand" id="scope">
+    <div class="container">
+      <div class="sec__head rv">
+        <h2 class="h2"><span data-l="en">Everything you asked for, <em>ticked.</em></span><span data-l="es">Todo lo que pediste, <em>cumplido.</em></span></h2>
+        <p><span data-l="en">Taken line by line from your message.</span><span data-l="es">Tomado línea por línea de tu mensaje.</span></p>
+      </div>
+      <table class="req rv">
+        <thead><tr><th><span data-l="en">You asked for</span><span data-l="es">Pediste</span></th><th><span data-l="en">How BESTON does it</span><span data-l="es">Cómo lo hace BESTON</span></th><th><span data-l="en">In the demo</span><span data-l="es">En la demo</span></th></tr></thead>
+        <tbody>
+          <tr><th><span data-l="en">Long-term rentals: apartments and houses</span><span data-l="es">Alquiler de larga duración: apartamentos y casas</span></th><td><span data-l="en">Monthly price, move-in date, contract length (6–36 months), first month + legal deposit online. No agency fee for tenants, as Spain's Housing Law 12/2023 requires.</span><span data-l="es">Precio mensual, fecha de entrada, duración (6–36 meses), primer mes + fianza legal online. Sin honorarios para el inquilino, como exige la Ley de Vivienda 12/2023.</span></td><td><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Done</span><span data-l="es">Listo</span></span></td></tr>
+          <tr><th><span data-l="en">Sales: apartments, houses, villas, plots, mansions</span><span data-l="es">Venta: apartamentos, casas, villas, parcelas, mansiones</span></th><td><span data-l="en">All six types, with a reservation deposit (1%, min. €6,000) that takes the property off the market while the private contract is signed. Mortgage and tax calculator (ITP / IVA + AJD).</span><span data-l="es">Los seis tipos, con depósito de reserva (1%, mín. 6.000 €) que retira la propiedad mientras se firman las arras. Calculadora de hipoteca e impuestos (ITP / IVA + AJD).</span></td><td><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Done</span><span data-l="es">Listo</span></span></td></tr>
+          <tr><th><span data-l="en">Search, compare, reserve</span><span data-l="es">Buscar, comparar, reservar</span></th><td><span data-l="en">Booking-style search box with area suggestions, results list and map, favourites, comparison of 3 properties, reserve or book a viewing (in person or video call).</span><span data-l="es">Buscador estilo Booking con sugerencias de zona, lista y mapa, favoritos, comparador de 3 propiedades, reserva o visita (presencial o videollamada).</span></td><td><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Done</span><span data-l="es">Listo</span></span></td></tr>
+          <tr><th><span data-l="en">Secure payments directly online</span><span data-l="es">Pagos seguros directamente online</span></th><td><span data-l="en">Stripe: cards, Apple Pay, Google Pay, SEPA and transfer, 3-D Secure (PSD2). Money for rentals can go straight to owners with Stripe Connect.</span><span data-l="es">Stripe: tarjeta, Apple Pay, Google Pay, SEPA y transferencia, 3-D Secure (PSD2). El dinero de alquileres puede ir directo a los propietarios con Stripe Connect.</span></td><td><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Done</span><span data-l="es">Listo</span></span></td></tr>
+          <tr><th><span data-l="en">Modern, professional design</span><span data-l="es">Diseño moderno y profesional</span></th><td><span data-l="en">Built on your logo: deep brown and gold, classical serif. Fast, mobile first, accessible.</span><span data-l="es">Basado en tu logo: marrón profundo y dorado, serif clásica. Rápido, pensado primero para celular, accesible.</span></td><td><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Done</span><span data-l="es">Listo</span></span></td></tr>
+          <tr><th><span data-l="en">Advanced search filters</span><span data-l="es">Filtros de búsqueda avanzados</span></th><td><span data-l="en">Operation, 14 areas, 6 types, price range, beds, baths, pool, sea view, garden, parking, furnished, pets, terrace, A/C, gym, golf, security, beach.</span><span data-l="es">Operación, 14 zonas, 6 tipos, rango de precio, dormitorios, baños, piscina, vistas al mar, jardín, parking, amueblado, mascotas, terraza, A/A, gimnasio, golf, seguridad, playa.</span></td><td><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Done</span><span data-l="es">Listo</span></span></td></tr>
+          <tr><th><span data-l="en">Multilingual</span><span data-l="es">Multilingüe</span></th><td><span data-l="en">English, Spanish, German and French, plus EUR / GBP / USD. More languages (Dutch, Swedish, Norwegian, Russian, Arabic) can be added.</span><span data-l="es">Inglés, español, alemán y francés, más EUR / GBP / USD. Se pueden añadir más idiomas (neerlandés, sueco, noruego, ruso, árabe).</span></td><td><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Done</span><span data-l="es">Listo</span></span></td></tr>
+          <tr><th><span data-l="en">AI</span><span data-l="es">IA</span></th><td><span data-l="en">AI search in plain words, 24/7 assistant that answers about deposits, NIE and taxes and books viewings, AI summary on every property, and descriptions written and translated by AI in the admin.</span><span data-l="es">Búsqueda con IA en lenguaje natural, asistente 24/7 que responde sobre fianzas, NIE e impuestos y agenda visitas, resumen IA en cada propiedad, y descripciones escritas y traducidas por IA en el panel.</span></td><td><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Done</span><span data-l="es">Listo</span></span></td></tr>
+          <tr><th><span data-l="en">Similar to Booking, Airbnb and Solvilla</span><span data-l="es">Similar a Booking, Airbnb y Solvilla</span></th><td><span data-l="en">See the comparison below.</span><span data-l="es">Mira la comparación abajo.</span></td><td><span class="tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Done</span><span data-l="es">Listo</span></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- REFERENCES -->
+  <section class="sec sec--dark">
+    <div class="container">
+      <div class="sec__head rv">
+        <h2 class="h2"><span data-l="en">The best of your three references, <em>in one platform.</em></span><span data-l="es">Lo mejor de tus tres referencias, <em>en una plataforma.</em></span></h2>
+        <p><span data-l="en">We studied booking.com, airbnb.com and solvilla.es and kept what makes each one work.</span><span data-l="es">Estudiamos booking.com, airbnb.com y solvilla.es y tomamos lo que hace funcionar a cada una.</span></p>
+      </div>
+      <div class="refs rv">
+        <article><h3>Booking.com</h3><p><span data-l="en">Trust and instant reservation</span><span data-l="es">Confianza y reserva al instante</span></p><ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Big search box with tabs and suggestions</span><span data-l="es">Gran buscador con pestañas y sugerencias</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Review score badges</span><span data-l="es">Puntuaciones de opiniones</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Clear price breakdown before paying</span><span data-l="es">Desglose claro del precio antes de pagar</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Free cancellation window</span><span data-l="es">Ventana de cancelación gratuita</span></li></ul></article>
+        <article><h3>Airbnb</h3><p><span data-l="en">Discovery and design</span><span data-l="es">Descubrimiento y diseño</span></p><ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Map with prices on the pins</span><span data-l="es">Mapa con precios en los pines</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Large photo gallery and favourites</span><span data-l="es">Gran galería de fotos y favoritos</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Clean, photo-first cards</span><span data-l="es">Tarjetas limpias con la foto como protagonista</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Host / agent profile and messaging</span><span data-l="es">Perfil del agente y mensajes</span></li></ul></article>
+        <article><h3>Solvilla</h3><p><span data-l="en">Costa del Sol real estate</span><span data-l="es">Inmobiliaria de la Costa del Sol</span></p><ul>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Areas from Sotogrande to Málaga</span><span data-l="es">Zonas de Sotogrande a Málaga</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Reference number on every listing</span><span data-l="es">Referencia en cada anuncio</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">Built and plot m², luxury positioning</span><span data-l="es">m² construidos y de parcela, posicionamiento premium</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-l="en">WhatsApp contact with agents</span><span data-l="es">Contacto por WhatsApp con agentes</span></li></ul></article>
+      </div>
+      <div class="gap rv">
+        <div><h3><span data-l="en">What we found missing on Solvilla</span><span data-l="es">Lo que encontramos que le falta a Solvilla</span></h3><ul>
+          <li><span data-l="en">No online reservation or payment — only contact forms</span><span data-l="es">Sin reserva ni pago online — solo formularios de contacto</span></li>
+          <li><span data-l="en">No currency switcher and no AI search</span><span data-l="es">Sin cambio de moneda ni búsqueda con IA</span></li>
+          <li><span data-l="en">Mixed price formats (“4.2M €” next to “4.150.000 €”)</span><span data-l="es">Formatos de precio mezclados (“4.2M €” junto a “4.150.000 €”)</span></li>
+          <li><span data-l="en">Fewer filters (no pets, furnished, parking…)</span><span data-l="es">Menos filtros (sin mascotas, amueblado, parking…)</span></li></ul></div>
+        <div><h3><span data-l="en">How BESTON wins</span><span data-l="es">Cómo gana BESTON</span></h3><ul>
+          <li><span data-l="en">Reserve and pay in minutes, from any country</span><span data-l="es">Reserva y paga en minutos, desde cualquier país</span></li>
+          <li><span data-l="en">Long-term rentals and sales in one place</span><span data-l="es">Alquiler de larga duración y venta en un solo lugar</span></li>
+          <li><span data-l="en">AI that answers buyers' real questions 24/7</span><span data-l="es">IA que responde las dudas reales de compradores 24/7</span></li>
+          <li><span data-l="en">One consistent price format in EUR, GBP or USD</span><span data-l="es">Un solo formato de precio en EUR, GBP o USD</span></li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULES -->
+  <section class="sec">
+    <div class="container">
+      <div class="sec__head rv">
+        <h2 class="h2"><span data-l="en">What you receive.</span><span data-l="es">Lo que recibes.</span></h2>
+        <p><span data-l="en">Two connected products: the public platform for your clients and the admin panel for your team.</span><span data-l="es">Dos productos conectados: la plataforma pública para tus clientes y el panel de administración para tu equipo.</span></p>
+      </div>
+      <div class="mods">
+        <article class="mod rv"><span class="mod__ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><div><h3><span data-l="en">Public platform</span><span data-l="es">Plataforma pública</span></h3><ul>
+          <li><span data-l="en">Home with Booking-style search and AI search</span><span data-l="es">Portada con buscador estilo Booking y búsqueda IA</span></li>
+          <li><span data-l="en">Results with filters, list and map, favourites, compare</span><span data-l="es">Resultados con filtros, lista y mapa, favoritos, comparador</span></li>
+          <li><span data-l="en">Property pages with gallery, map, calculators, agent</span><span data-l="es">Fichas con galería, mapa, calculadoras y agente</span></li>
+          <li><span data-l="en">Area guides for Marbella and the Costa del Sol</span><span data-l="es">Guías de zonas de Marbella y la Costa del Sol</span></li></ul></div></article>
+        <article class="mod rv" style="--d:.08s"><span class="mod__ic"><svg viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><div><h3><span data-l="en">Reservations and payments</span><span data-l="es">Reservas y pagos</span></h3><ul>
+          <li><span data-l="en">Online checkout with Stripe (cards, wallets, SEPA)</span><span data-l="es">Pago online con Stripe (tarjeta, Apple/Google Pay, SEPA)</span></li>
+          <li><span data-l="en">Automatic confirmation emails and receipts</span><span data-l="es">Correos de confirmación y recibos automáticos</span></li>
+          <li><span data-l="en">Viewing requests, in person or by video call</span><span data-l="es">Solicitudes de visita, presencial o por videollamada</span></li>
+          <li><span data-l="en">WhatsApp contact on every page</span><span data-l="es">Contacto por WhatsApp en cada página</span></li></ul></div></article>
+        <article class="mod rv"><span class="mod__ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></svg></span><div><h3><span data-l="en">AI layer</span><span data-l="es">Capa de IA</span></h3><ul>
+          <li><span data-l="en">Natural-language search in any language</span><span data-l="es">Búsqueda en lenguaje natural en cualquier idioma</span></li>
+          <li><span data-l="en">24/7 assistant trained on your listings and Spanish buying/renting rules</span><span data-l="es">Asistente 24/7 entrenado con tus anuncios y las reglas de compra/alquiler en España</span></li>
+          <li><span data-l="en">AI summaries and price insight per property</span><span data-l="es">Resúmenes IA y análisis de precio por propiedad</span></li>
+          <li><span data-l="en">Descriptions written and translated in one click</span><span data-l="es">Descripciones redactadas y traducidas en un clic</span></li></ul></div></article>
+        <article class="mod rv" style="--d:.08s"><span class="mod__ic"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></svg></span><div><h3><span data-l="en">Admin panel</span><span data-l="es">Panel de administración</span></h3><ul>
+          <li><span data-l="en">Dashboard: revenue, reservations, visitors, countries, funnel</span><span data-l="es">Resumen: ingresos, reservas, visitantes, países, embudo</span></li>
+          <li><span data-l="en">Properties: add, edit, publish, feature, photos, translations</span><span data-l="es">Propiedades: crear, editar, publicar, destacar, fotos, traducciones</span></li>
+          <li><span data-l="en">Reservations, payments, refunds and CSV export</span><span data-l="es">Reservas, pagos, reembolsos y exportación CSV</span></li>
+          <li><span data-l="en">Leads CRM (drag and drop), calendar, AI conversations, website texts, team roles, dark mode</span><span data-l="es">CRM de clientes (arrastrar y soltar), calendario, conversaciones IA, textos del sitio, roles del equipo, modo noche</span></li></ul></div></article>
+        <article class="mod rv"><span class="mod__ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg></span><div><h3><span data-l="en">Reach and Google</span><span data-l="es">Alcance y Google</span></h3><ul>
+          <li><span data-l="en">SEO in every language (titles, sitemap, hreflang, structured data)</span><span data-l="es">SEO en cada idioma (títulos, sitemap, hreflang, datos estructurados)</span></li>
+          <li><span data-l="en">Google Analytics 4 and Meta Pixel for your ads</span><span data-l="es">Google Analytics 4 y Meta Pixel para tus anuncios</span></li>
+          <li><span data-l="en">Preview card when shared on WhatsApp and social media</span><span data-l="es">Vista previa al compartir en WhatsApp y redes</span></li></ul></div></article>
+        <article class="mod rv" style="--d:.08s"><span class="mod__ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><h3><span data-l="en">Yours, secure and legal</span><span data-l="es">Tuyo, seguro y legal</span></h3><ul>
+          <li><span data-l="en">Published on beston.es with HTTPS</span><span data-l="es">Publicado en beston.es con HTTPS</span></li>
+          <li><span data-l="en">You own the code, the data and every account</span><span data-l="es">El código, los datos y las cuentas son tuyos</span></li>
+          <li><span data-l="en">GDPR cookie banner and privacy pages ready for your lawyer's text</span><span data-l="es">Aviso de cookies RGPD y páginas legales listas para el texto de tu abogado</span></li>
+          <li><span data-l="en">Training session and 30 days of free adjustments after launch</span><span data-l="es">Capacitación y 30 días de ajustes gratis tras el lanzamiento</span></li></ul></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section class="sec sec--sand" id="plan">
+    <div class="container">
+      <div class="sec__head rv">
+        <h2 class="h2"><span data-l="en">Live on beston.es <em>in 7 days.</em></span><span data-l="es">En línea en beston.es <em>en 7 días.</em></span></h2>
+        <p><span data-l="en">The design and the platform already exist, which is why one week is realistic. Day 1 starts when the first payment and your materials arrive.</span><span data-l="es">El diseño y la plataforma ya existen; por eso una semana es realista. El día 1 empieza al recibir el primer pago y tus materiales.</span></p>
+      </div>
+      <div class="days">
+        <article class="day rv"><h3><span data-l="en">Kick-off</span><span data-l="es">Arranque</span></h3><p><span data-l="en">Call, your listings and photos, Stripe and domain access.</span><span data-l="es">Llamada, tus anuncios y fotos, acceso a Stripe y al dominio.</span></p></article>
+        <article class="day rv" style="--d:.05s"><h3><span data-l="en">Your content</span><span data-l="es">Tu contenido</span></h3><p><span data-l="en">Real properties, areas and texts loaded; brand fine-tuning.</span><span data-l="es">Propiedades reales, zonas y textos cargados; ajustes de marca.</span></p></article>
+        <article class="day rv" style="--d:.1s"><h3><span data-l="en">Database</span><span data-l="es">Base de datos</span></h3><p><span data-l="en">Admin connected: listings, users, roles and photos in the cloud.</span><span data-l="es">Panel conectado: anuncios, usuarios, roles y fotos en la nube.</span></p></article>
+        <article class="day rv" style="--d:.15s"><h3><span data-l="en">Payments</span><span data-l="es">Pagos</span></h3><p><span data-l="en">Stripe live, reservation rules, emails and receipts.</span><span data-l="es">Stripe real, reglas de reserva, correos y recibos.</span></p></article>
+        <article class="day rv" style="--d:.2s"><h3><span data-l="en">AI</span><span data-l="es">IA</span></h3><p><span data-l="en">Assistant and AI search on your real listings; translations.</span><span data-l="es">Asistente y búsqueda IA con tus anuncios reales; traducciones.</span></p></article>
+        <article class="day rv" style="--d:.25s"><h3><span data-l="en">Testing</span><span data-l="es">Pruebas</span></h3><p><span data-l="en">Phones, browsers, payments, speed and SEO. Your review.</span><span data-l="es">Celulares, navegadores, pagos, velocidad y SEO. Tu revisión.</span></p></article>
+        <article class="day day--go rv" style="--d:.3s"><h3><span data-l="en">Launch</span><span data-l="es">Lanzamiento</span></h3><p><span data-l="en">Live on beston.es, team training, handover.</span><span data-l="es">En línea en beston.es, capacitación y entrega.</span></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTMENT -->
+  <section class="sec" id="investment">
+    <div class="container">
+      <div class="sec__head rv">
+        <h2 class="h2"><span data-l="en">One fixed price. <em>No surprises.</em></span><span data-l="es">Un precio cerrado. <em>Sin sorpresas.</em></span></h2>
+        <p><span data-l="en">You asked for the most competitive price for the complete platform. This is it.</span><span data-l="es">Pediste el precio más competitivo por la plataforma completa. Es este.</span></p>
+      </div>
+      <div class="inv">
+        <div class="bill rv">
+          <div class="bill__head"><h3 style="font-size:20px"><span data-l="en">BESTON platform — complete</span><span data-l="es">Plataforma BESTON — completa</span></h3><p><span data-l="en">One-time payment · USD</span><span data-l="es">Pago único · USD</span></p></div>
+          <div class="bill__row"><div><b><span data-l="en">Public platform and design</span><span data-l="es">Plataforma pública y diseño</span></b><small><span data-l="en">Home, search, filters, map, property pages, compare, favourites, 4 languages, 3 currencies</span><span data-l="es">Portada, búsqueda, filtros, mapa, fichas, comparador, favoritos, 4 idiomas, 3 monedas</span></small></div><span>$450</span></div>
+          <div class="bill__row"><div><b><span data-l="en">Reservations and secure payments</span><span data-l="es">Reservas y pagos seguros</span></b><small><span data-l="en">Stripe checkout, deposits, confirmations, viewing requests</span><span data-l="es">Pago con Stripe, depósitos, confirmaciones, solicitudes de visita</span></small></div><span>$250</span></div>
+          <div class="bill__row"><div><b><span data-l="en">Admin panel</span><span data-l="es">Panel de administración</span></b><small><span data-l="en">Dashboard, properties, reservations, payments, CRM, calendar, website content, team</span><span data-l="es">Métricas, propiedades, reservas, pagos, CRM, calendario, contenido del sitio, equipo</span></small></div><span>$300</span></div>
+          <div class="bill__row"><div><b><span data-l="en">AI layer</span><span data-l="es">Capa de IA</span></b><small><span data-l="en">AI search, 24/7 assistant, summaries, descriptions and translations</span><span data-l="es">Búsqueda IA, asistente 24/7, resúmenes, descripciones y traducciones</span></small></div><span>$200</span></div>
+          <div class="bill__tot"><div><small><span data-l="en">Total, fixed price</span><span data-l="es">Total, precio cerrado</span></small><small><span data-l="en">Delivered in 7 days maximum</span><span data-l="es">Entrega en 7 días máximo</span></small></div><strong>$1,200<span>USD</span></strong></div>
         </div>
-        <div class="compare__col compare__col--new rv" style="--d:.1s">
-          <h3>Sitio renovado</h3>
-          <ul>
-            <li>Diseño a la medida en blanco y negro, con el logo de The Team · lpt realty</li>
-            <li>Animaciones profesionales y cursor interactivo</li>
-            <li>Secciones claras: nosotras, por qué elegirnos, servicios, proceso, galería y contacto</li>
-            <li>Agenda de citas que llega directo por WhatsApp o correo</li>
-            <li>Imágenes optimizadas para una carga rápida</li>
-          </ul>
+        <div class="side">
+          <div class="box rv" style="--d:.08s"><h3><span data-l="en">Payment schedule</span><span data-l="es">Forma de pago</span></h3>
+            <div class="split"><div><b>$600</b><small><span data-l="en">50% to start (day 1)</span><span data-l="es">50% para empezar (día 1)</span></small></div><div><b>$600</b><small><span data-l="en">50% at launch (day 7)</span><span data-l="es">50% en el lanzamiento (día 7)</span></small></div></div>
+            <p class="muted" style="font-size:14px;margin:12px 0 0"><span data-l="en">International bank transfer, PayPal or Zelle. Invoice issued by DGP Global Group LLC.</span><span data-l="es">Transferencia internacional, PayPal o Zelle. Factura emitida por DGP Global Group LLC.</span></p></div>
+          <div class="box rv" style="--d:.12s"><h3><span data-l="en">Included</span><span data-l="es">Incluido</span></h3><ul>
+            <li><b><span data-l="en">Publishing on beston.es</span><span data-l="es">Publicación en beston.es</span></b> <span data-l="en">with SSL certificate</span><span data-l="es">con certificado SSL</span></li>
+            <li><b><span data-l="en">Loading of your first 30 properties</span><span data-l="es">Carga de tus primeras 30 propiedades</span></b></li>
+            <li><b><span data-l="en">30 days of adjustments</span><span data-l="es">30 días de ajustes</span></b> <span data-l="en">and a training session</span><span data-l="es">y una capacitación</span></li>
+            <li><b><span data-l="en">Code and data ownership</span><span data-l="es">Propiedad del código y los datos</span></b></li></ul></div>
+          <div class="box rv" style="--d:.16s"><h3><span data-l="en">Paid directly to providers (not by us)</span><span data-l="es">Se paga directo a los proveedores (no a nosotros)</span></h3><ul>
+            <li><span data-l="en">Stripe fees per payment (approx. 1.5% + €0.25 for EU cards)</span><span data-l="es">Comisión de Stripe por pago (aprox. 1,5% + 0,25 € en tarjetas UE)</span></li>
+            <li><span data-l="en">AI usage, usually €10–30 per month</span><span data-l="es">Uso de la IA, normalmente 10–30 € al mes</span></li>
+            <li><span data-l="en">Optional hosting, backups and support plan by DGP: $25/month or $145/year</span><span data-l="es">Plan opcional de hosting, copias y soporte de DGP: $25/mes o $145/año</span></li></ul></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ 02 INCLUDES ============ -->
-  <section class="inc">
-    <div class="container">
-      <p class="label label--light rv">02 — Qué incluye la renovación</p>
-      <h2 class="h2 rv">Todo lo que necesita un sitio de <em>bienes raíces</em> profesional.</h2>
-      <p class="sub rv">Pago único de $165 por el diseño y desarrollo completo del sitio.</p>
-
-      <div class="inc__grid">
-        <article class="inc__item rv"><b>01</b><h3>Diseño a la medida</h3><p>Paleta en blanco y negro, tipografías elegantes y la imagen de The Team · lpt realty en todo el sitio.</p></article>
-        <article class="inc__item rv" style="--d:.05s"><b>02</b><h3>Animaciones premium</h3><p>Pantalla de carga con el logo, títulos que se revelan, galería horizontal y desplazamiento suave.</p></article>
-        <article class="inc__item rv" style="--d:.1s"><b>03</b><h3>Secciones completas</h3><p>Inicio, Sobre nosotras, Por qué con nosotras, Servicios, Proceso, Estilos de vida y Contacto.</p></article>
-        <article class="inc__item rv" style="--d:.15s"><b>04</b><h3>Agenda de citas</h3><p>Formulario que envía los datos del cliente por WhatsApp o por correo, listos para responder.</p></article>
-        <article class="inc__item rv"><b>05</b><h3>WhatsApp en un toque</h3><p>Botón flotante de WhatsApp y teléfonos que llaman con un clic desde el celular.</p></article>
-        <article class="inc__item rv" style="--d:.05s"><b>06</b><h3>Perfecto en celulares</h3><p>Diseño adaptado a celular, tableta y computadora, con menú de pantalla completa en móvil.</p></article>
-        <article class="inc__item rv" style="--d:.1s"><b>07</b><h3>SEO y redes sociales</h3><p>Títulos, descripciones, datos estructurados y vista previa con imagen al compartir el enlace.</p></article>
-        <article class="inc__item rv" style="--d:.15s"><b>08</b><h3>Carga rápida</h3><p>Imágenes en formato WebP y fuentes alojadas en el propio sitio para abrir rápido incluso con datos móviles.</p></article>
+  <!-- PORTFOLIO -->
+  <section class="sec sec--sand">
+    <div class="container port">
+      <div class="port__imgs rv">
+        <img src="img/portfolio/jp-inicio.webp" alt="JP Real Estate website, home page" loading="lazy" />
+        <img src="img/portfolio/jp-crm-kanban.webp" alt="JP Real Estate CRM sales pipeline" loading="lazy" />
+        <img src="img/portfolio/jp-crm-calendario.webp" alt="JP Real Estate appointment calendar" loading="lazy" />
+      </div>
+      <div class="rv" style="--d:.08s">
+        <h2 class="h2"><span data-l="en">Have we built <em>something similar?</em></span><span data-l="es">¿Hemos hecho <em>algo similar?</em></span></h2>
+        <p class="lede" style="font-size:18px;margin-top:16px"><span data-l="en">Yes. Besides the BESTON demo you are looking at, we recently delivered a website and CRM for a real-estate team in Florida (USA):</span><span data-l="es">Sí. Además de la demo de BESTON que estás viendo, hace poco entregamos un sitio web y un CRM para un equipo inmobiliario en Florida (EE. UU.):</span></p>
+        <ul>
+          <li><span data-l="en">Premium website with listings and appointment booking</span><span data-l="es">Sitio premium con propiedades y agenda de citas</span></li>
+          <li><span data-l="en">Admin with calendar, sales pipeline and team users</span><span data-l="es">Panel con calendario, embudo de ventas y usuarios del equipo</span></li>
+          <li><span data-l="en">Leads tracked from Meta, Google Ads, TikTok and WhatsApp</span><span data-l="es">Clientes rastreados desde Meta, Google Ads, TikTok y WhatsApp</span></li>
+        </ul>
+        <p><a class="link-arrow" href="https://dgpglobalgroup.com" target="_blank" rel="noopener"><span data-l="en">More work at dgpglobalgroup.com</span><span data-l="es">Más trabajos en dgpglobalgroup.com</span></a></p>
+        <h3 style="margin-top:28px;font-size:18px"><span data-l="en">Long-term cooperation</span><span data-l="es">Cooperación a largo plazo</span></h3>
+        <p class="muted"><span data-l="en">When BESTON grows we are ready for the next steps, quoted separately: Resales-Online / Kyero / Idealista feeds, an owner and partner-agency portal, mobile app, more languages and monthly marketing (Meta and Google Ads).</span><span data-l="es">Cuando BESTON crezca estamos listos para los siguientes pasos, cotizados aparte: conexión con Resales-Online / Kyero / Idealista, portal para propietarios y agencias colaboradoras, app móvil, más idiomas y marketing mensual (Meta y Google Ads).</span></p>
       </div>
     </div>
   </section>
 
-  <!-- ============ 03 PREVIEW ============ -->
-  <section>
-    <div class="container">
-      <p class="label rv">03 — Vista previa</p>
-      <h2 class="h2 rv">Ya está listo. <em>Puedes verlo hoy.</em></h2>
-      <p class="sub rv">El sitio renovado está terminado y funcionando en un enlace de prueba. Al aprobar, lo publicamos en su dominio.</p>
-      <div class="pv__grid">
-        <div class="browser rv">
-          <div class="browser__top"><i></i><i></i><i></i><span>jprealstate.com</span></div>
-          <img src="img/ba/inicio-despues.webp" alt="Sitio renovado en computadora" width="1200" height="750" loading="lazy" />
-        </div>
-        <div class="phone rv" style="--d:.15s"><img src="img/ba/movil-despues.webp" alt="Sitio renovado en celular" width="600" height="1298" loading="lazy" /></div>
+  <!-- ACCEPT -->
+  <section class="sec sec--dark" id="accept">
+    <div class="container accept">
+      <div class="rv">
+        <h2 class="h2"><span data-l="en">Ready to launch <em>BESTON?</em></span><span data-l="es">¿Lista para lanzar <em>BESTON?</em></span></h2>
+        <p style="color:rgba(255,255,255,.75);font-size:17px;margin-top:16px"><span data-l="en">Accept here and we'll send the invoice for the first 50%. The 7 days start as soon as it's paid.</span><span data-l="es">Acepta aquí y te enviamos la factura del primer 50%. Los 7 días empiezan en cuanto se pague.</span></p>
+        <ul class="contact-list">
+          <li><a href="https://wa.me/12398231738" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4l-4.5 1.1Z"/><path d="M9 9.5c.4 1.8 2.2 4 4.6 4.8l1.3-1.2 2 1-.4 1.6c-3.6.6-8.7-4.2-8.3-7.6l1.6-.5 1 2-1.1 1.2"/></svg>WhatsApp +1 (239) 823-1738</a></li>
+          <li><a href="mailto:info@dgpglobalgroup.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>info@dgpglobalgroup.com</a></li>
+          <li><a href="https://dgpglobalgroup.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg>dgpglobalgroup.com</a></li>
+        </ul>
+        <p style="color:rgba(255,255,255,.55);font-size:14px;margin-top:28px"><span data-l="en">Proposal issued on</span><span data-l="es">Propuesta emitida el</span> <span data-date></span>. <span data-l="en">Valid for 15 days.</span><span data-l="es">Válida por 15 días.</span></p>
       </div>
-      <div class="pv__links rv">
-        <a href="../" class="btn btn--dark" target="_blank" rel="noopener">Abrir el sitio nuevo ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 04 CRM ============ -->
-  <section class="crm" id="sistema">
-    <div class="container">
-      <div class="crm__head">
-        <div>
-          <p class="label label--light rv">04 — Sistema de agenda y embudo de ventas</p>
-          <h2 class="h2 rv">Cada anuncio, cada cita y cada cliente, <em>conectados.</em></h2>
-          <p class="sub rv">Un CRM hecho a la medida de JP Real Estate. Tus anuncios de Meta y Google llevan a un formulario donde el cliente agenda una llamada 1 a 1 o te deja un mensaje, y todo entra solo al calendario y al embudo de ventas de tu panel.</p>
-        </div>
-        <div class="crm__price rv" style="--d:.1s"><small>Adicional</small><strong>+$185</strong><span>Pago único</span></div>
-      </div>
-
-      <ol class="flow">
-        <li class="rv"><b>01</b><h3>Anuncio</h3><p>Publicas en Instagram, Facebook, Google Ads o TikTok con tu enlace “Regístrate”.</p></li>
-        <li class="rv" style="--d:.08s"><b>02</b><h3>Formulario</h3><p>El cliente elige: llamada 1 a 1 con día y hora disponibles, o enviarte un mensaje.</p></li>
-        <li class="rv" style="--d:.16s"><b>03</b><h3>Calendario + embudo</h3><p>La cita aparece en tu calendario y el contacto en el embudo, marcado con el anuncio que lo trajo.</p></li>
-        <li class="rv" style="--d:.24s"><b>04</b><h3>Cierre</h3><p>Le das seguimiento desde el panel, etapa por etapa, hasta la entrega de llaves.</p></li>
-      </ol>
-
-      <div class="show rv">
-        <div class="show__tabs" role="tablist" aria-label="Pantallas del sistema">
-          <button type="button" role="tab" class="show__tab is-active" aria-selected="true" data-shot="embudo">Embudo de ventas</button>
-          <button type="button" role="tab" class="show__tab" aria-selected="false" data-shot="kanban">Tablero</button>
-          <button type="button" role="tab" class="show__tab" aria-selected="false" data-shot="ficha">Ficha del cliente</button>
-          <button type="button" role="tab" class="show__tab" aria-selected="false" data-shot="calendario">Calendario</button>
-          <button type="button" role="tab" class="show__tab" aria-selected="false" data-shot="enlaces">Enlaces para anuncios</button>
-          <button type="button" role="tab" class="show__tab" aria-selected="false" data-shot="resumen">Resumen</button>
-        </div>
-        <div class="show__stage">
-          <div class="show__frame">
-            <div class="browser__top"><i></i><i></i><i></i><span>Panel admin · JP Real Estate</span></div>
-            <img data-shot-img src="img/crm/embudo.webp" alt="Embudo de ventas del panel admin" width="1600" height="1000" loading="lazy" />
-          </div>
-          <div class="show__info">
-            <h3 data-shot-title>Embudo de ventas</h3>
-            <p data-shot-text>Ves de un vistazo cuántos clientes hay en cada etapa, cuánto avanza cada uno y cuánto dinero hay en juego.</p>
-            <ul data-shot-list></ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="crm__phones">
-        <div class="crm__phones-text rv">
-          <h3>El formulario que ve tu cliente</h3>
-          <p>Diseñado para el celular, que es donde llegan los clientes desde los anuncios. En menos de un minuto elige cómo conectar y reserva su llamada.</p>
-          <ul class="ticks">
-            <li>Dos caminos: llamada 1 a 1 o mensaje directo</li>
-            <li>Solo muestra los horarios libres de tu agenda</li>
-            <li>Confirmación con botón “Agregar a Google Calendar”</li>
-            <li>Detecta de qué anuncio vino (Meta, Google, TikTok…)</li>
-          </ul>
-        </div>
-        <div class="phone rv" style="--d:.05s"><img src="img/crm/reg1.webp" alt="Formulario: ¿cómo prefieres conectar?" width="600" height="1298" loading="lazy" /></div>
-        <div class="phone rv" style="--d:.12s"><img src="img/crm/reg2.webp" alt="Formulario: elige el día y la hora" width="600" height="1298" loading="lazy" /></div>
-      </div>
-
-      <div class="feat">
-        <div class="feat__col rv">
-          <h3>Embudo de ventas</h3>
-          <ul class="ticks">
-            <li>Embudo visual con el % de conversión entre etapas</li>
-            <li>7 etapas: Nuevo, Contactado, Cita, Visita, Negociación, Cerrado y Perdido</li>
-            <li>Tablero para arrastrar clientes de una etapa a otra</li>
-            <li>Valor de cada operación y valor total del embudo</li>
-            <li>Temperatura del cliente: caliente, tibio o frío</li>
-            <li>Alertas de clientes sin responder o sin seguimiento</li>
-            <li>Rendimiento por canal: qué anuncio trae más cierres</li>
-          </ul>
-        </div>
-        <div class="feat__col rv" style="--d:.06s">
-          <h3>Calendario de citas</h3>
-          <ul class="ticks">
-            <li>Una sola agenda para el sitio web y los anuncios</li>
-            <li>Bloquea el horario reservado: sin dobles citas</li>
-            <li>Citas por confirmar con “Confirmar y avisar” por WhatsApp</li>
-            <li>Vista del mes y del día con horarios libres</li>
-            <li>Horario de atención editable: días, horas y duración</li>
-          </ul>
-        </div>
-        <div class="feat__col rv" style="--d:.12s">
-          <h3>Ficha de cada cliente</h3>
-          <ul class="ticks">
-            <li>WhatsApp, llamada y correo en un toque</li>
-            <li>Interés, presupuesto, zona y tipo de propiedad</li>
-            <li>Notas del equipo e historial completo</li>
-            <li>Sus citas pasadas y próximas</li>
-            <li>Exportar contactos a Excel (CSV)</li>
-          </ul>
-        </div>
-        <div class="feat__col rv" style="--d:.18s">
-          <h3>Anuncios y equipo</h3>
-          <ul class="ticks">
-            <li>Enlace listo para copiar por canal: Meta, Google Ads, TikTok y WhatsApp</li>
-            <li>Código QR descargable para volantes y open houses</li>
-            <li>Acceso con usuario y contraseña</li>
-            <li>Crear usuarios con rol Admin o Agente</li>
-            <li>Datos en tiempo real en Firebase (Google) con reglas de seguridad</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="crm__cta rv">
-        <a href="../admin/?local=1&amp;demo=1" class="btn btn--light" target="_blank" rel="noopener">Ver demo del panel ↗</a>
-        <a href="../registro/?local=1" class="btn btn--outline" target="_blank" rel="noopener">Probar el formulario ↗</a>
-        <p>La demo usa datos de ejemplo y no guarda nada en el sistema real.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 05 PRICING ============ -->
-  <section class="price" id="inversion">
-    <div class="container">
-      <p class="label rv">05 — Inversión</p>
-      <h2 class="h2 rv">Arma tu <em>inversión.</em></h2>
-      <p class="sub rv">La renovación y el sistema son pagos únicos. El hosting mantiene todo publicado en internet; elige si prefieres pagarlo cada año o cada mes.</p>
-
-      <form class="price__grid" id="acepta" novalidate>
-        <div class="card rv">
-          <h3>Renovación del sitio web</h3>
-          <div class="line-item">
-            <span>Diseño y desarrollo completo<small>Pago único · todo lo descrito en esta propuesta</small></span>
-            <strong>$165</strong>
-          </div>
-
-          <h3 class="mt">Adicional</h3>
-          <label class="addon">
-            <input type="checkbox" name="crm" checked />
-            <span class="addon__box">
-              <span class="addon__check"></span>
-              <span><b>Sistema de agenda y embudo de ventas</b><small>Panel admin, calendario de citas, embudo de ventas, formulario y enlaces para anuncios · <a href="#sistema">ver detalle</a></small></span>
-              <strong>+$185</strong>
-            </span>
-          </label>
-
-          <fieldset class="plans">
-            <legend>Plan de hosting</legend>
-            <label class="plan">
-              <input type="radio" name="plan" value="anual" checked />
-              <span class="plan__box">
-                <span class="plan__name">Anual <span class="plan__radio"></span></span>
-                <span class="plan__price">$145<small> /año</small></span>
-                <span class="plan__note">Equivale a $12.08 al mes</span><br />
-                <span class="plan__badge">Ahorras $155 al año</span>
-              </span>
-            </label>
-            <label class="plan">
-              <input type="radio" name="plan" value="mensual" />
-              <span class="plan__box">
-                <span class="plan__name">Mensual <span class="plan__radio"></span></span>
-                <span class="plan__price">$25<small> /mes</small></span>
-                <span class="plan__note">$300 al año si se paga mes a mes</span><br />
-                <span class="plan__badge">Sin pago anual</span>
-              </span>
-            </label>
-          </fieldset>
-
-          <ul class="incl">
-            <li>Publicación del sitio en internet</li>
-            <li>Certificado de seguridad (https)</li>
-            <li>Conexión con su dominio jprealstate.com</li>
-            <li data-crm-only>Base de datos del sistema en Firebase (plan gratuito de Google)</li>
-          </ul>
-
-          <div class="notinc">
-            <h4>No incluye</h4>
-            <ul>
-              <li>Renovación del dominio jprealstate.com con su proveedor actual</li>
-              <li>Funciones nuevas fuera de esta propuesta: se cotizan aparte</li>
-              <li data-crm-only>Planes de pago de Firebase (Google) si el uso supera el plan gratuito</li>
-              <li>Inversión en anuncios pagada a Meta, Google o TikTok</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="card summary rv" style="--d:.1s">
-          <h3>Resumen</h3>
-          <div class="line-item"><span>Renovación del sitio web<small>Pago único</small></span><span>$165</span></div>
-          <div class="line-item" data-crm-line><span>Sistema de agenda y embudo<small>Pago único</small></span><span>$185</span></div>
-          <div class="line-item"><span data-plan-label>Hosting · Plan anual<small>Primer año</small></span><span data-plan-price>$145</span></div>
-          <div class="total">
-            <small>Total a pagar hoy</small>
-            <div class="total__num"><sup>$</sup><span data-total>495</span><span class="usd">USD</span></div>
-            <p class="total__then" data-then>Después: $145 cada año por el hosting.</p>
-          </div>
-
-          <div class="accept">
-            <div class="field">
-              <input id="a-name" name="nombre" type="text" placeholder=" " autocomplete="name" required />
-              <label for="a-name">Nombre de quien aprueba*</label>
-            </div>
-            <label class="check"><input type="checkbox" name="ok" required /> <span>He revisado la propuesta y la acepto con las opciones y el plan de hosting seleccionados.</span></label>
-            <button type="submit" class="btn btn--wa">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.6Zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg>
-              Aceptar propuesta por WhatsApp
-            </button>
-            <p class="accept__note">Se enviará tu aceptación a DGP Global Group para elaborar la factura.</p>
-            <div class="accept__ok" role="status" aria-live="polite"></div>
-          </div>
-        </div>
+      <form id="acc" class="rv" style="--d:.08s" novalidate>
+        <h3 style="font-size:22px;margin-bottom:16px"><span data-l="en">Accept the proposal</span><span data-l="es">Aceptar la propuesta</span></h3>
+        <label class="fld"><span><span data-l="en">Your name</span><span data-l="es">Tu nombre</span></span><input name="n" value="Andrea Sanchez" required autocomplete="name" /></label>
+        <label class="fld"><span><span data-l="en">Company</span><span data-l="es">Empresa</span></span><input name="c" value="BESTON Real Estate" required /></label>
+        <label class="opt"><input type="checkbox" name="host" /><span><b><span data-l="en">Add the hosting & support plan</span><span data-l="es">Añadir el plan de hosting y soporte</span></b><small><span data-l="en">$145/year (or $25/month). Backups, updates and priority help.</span><span data-l="es">$145/año (o $25/mes). Copias de seguridad, actualizaciones y ayuda prioritaria.</span></small></span></label>
+        <label class="check"><input type="checkbox" name="ok" required /><span><span data-l="en">I have reviewed the proposal and accept the scope, the $1,200 price and the 7-day delivery.</span><span data-l="es">He revisado la propuesta y acepto el alcance, el precio de $1,200 y la entrega en 7 días.</span></span></label>
+        <p class="form-err" id="accerr" role="alert"></p>
+        <button class="btn btn--gold btn--lg btn--block" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4l-4.5 1.1Z"/></svg><span data-l="en">Accept by WhatsApp</span><span data-l="es">Aceptar por WhatsApp</span></button>
       </form>
     </div>
   </section>
 
-  <!-- ============ TERMS ============ -->
-  <div class="terms container">
-    <div class="terms__grid">
-      <div class="rv"><h4>Entrega</h4><p>El sitio y el sistema ya están terminados. Se publican en jprealstate.com y se activan con la cuenta de JP Real Estate una vez aprobada la propuesta y recibido el pago.</p></div>
-      <div class="rv" style="--d:.05s"><h4>Facturación</h4><p>Al aceptar, DGP Global Group te envía la factura con las opciones y el plan de hosting que elegiste.</p></div>
-      <div class="rv" style="--d:.1s"><h4>Vigencia</h4><p>Emitida el <span data-date>24 de octubre de 2026</span>. Válida por 15 días.</p></div>
-    </div>
-  </div>
-
-  <footer class="foot">
-    <div class="container">
-      <p class="foot__big">Llevemos JP Real Estate al <em>siguiente nivel.</em></p>
-      <div class="foot__row">
-        <p class="foot__by">Propuesta preparada por <a href="https://dgpglobalgroup.com" target="_blank" rel="noopener">DGP Global Group</a></p>
-        <p>JP Real Estate · Florida, EE. UU.</p>
-      </div>
-    </div>
-  </footer>
-
-  <div class="mbar" aria-hidden="true">
-    <div><small>Total hoy</small><strong>$<span data-total>495</span></strong></div>
-    <a href="#inversion">Aceptar propuesta</a>
-  </div>
+  <footer class="pfoot"><div class="container"><p>BESTON Real Estate · Marbella, Spain · beston.es</p><p><span data-l="en">Designed by</span><span data-l="es">Diseñado por</span> <a href="https://dgpglobalgroup.com" target="_blank" rel="noopener">DGP Global Group</a></p></div></footer>
 
   <script>
   (() => {
-    const $ = (s, c = document) => c.querySelector(s);
-    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const DGP_WHATSAPP = "12398231738";
-    const RENOVACION = 165;
-    const SISTEMA = 185;
-    const PLANES = {
-      anual:   { nombre: "Plan anual",   precio: 145, periodo: "año", label: "Primer año", then: "Después: $145 cada año por el hosting." },
-      mensual: { nombre: "Plan mensual", precio: 25,  periodo: "mes", label: "Primer mes", then: "Después: $25 cada mes por el hosting." },
+    const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const html = document.documentElement;
+    const ISSUED = new Date(2026, 11, 4);
+    const setLang = (l) => {
+      html.dataset.lang = l; html.lang = l;
+      $$("[data-sw]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.sw === l));
+      $$("[data-date]").forEach((e) => (e.textContent = ISSUED.toLocaleDateString(l === "es" ? "es-ES" : "en-GB", { day: "numeric", month: "long", year: "numeric" })));
+      document.title = l === "es" ? "BESTON · Propuesta de plataforma por DGP Global Group" : "BESTON · Platform proposal by DGP Global Group";
+      localStorage.setItem("bst_prop_lang", l);
     };
+    const q = new URLSearchParams(location.search).get("lang");
+    setLang(q === "es" || q === "en" ? q : localStorage.getItem("bst_prop_lang") || "en");
+    $$("[data-sw]").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.sw)));
 
-    /* top bar */
-    const bar = $(".bar");
-    const mbar = $(".mbar");
-    const price = $("#inversion");
-    const onScroll = () => {
-      bar.classList.toggle("is-solid", scrollY > innerHeight * 0.6);
-      const r = price.getBoundingClientRect();
-      mbar.classList.toggle("is-visible", scrollY > innerHeight * 0.6 && (r.top > innerHeight || r.bottom < 0));
-    };
-    addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    const bar = $("#pbar");
+    addEventListener("scroll", () => bar.classList.toggle("is-s", scrollY > 20), { passive: true });
 
-    /* reveal */
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
-    }), { threshold: 0.15, rootMargin: "0px 0px -5% 0px" });
+    // reveal on scroll
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
     $$(".rv").forEach((el) => io.observe(el));
 
-    /* before / after: section tabs + slider / side by side */
-    const NOTES = {
-      inicio: "Antes: imagen con el texto incrustado y aviso de cookies tapando la portada. Después: portada a pantalla completa, título animado y botones directos para contactar y escribir por WhatsApp.",
-      nosotros: "Los mismos textos y la foto del equipo, ahora con jerarquía clara, valores destacados (Escuchar, Entender, Guiar) y un sello animado.",
-      porque: "Tres columnas de texto corrido pasan a una sección en negro con puntos numerados, fáciles de leer, y cifras destacadas.",
-      servicios: "De tres fotos de stock con el texto encima a una lista interactiva: al pasar el mouse cada servicio se resalta y muestra su imagen.",
-      contacto: "Del formulario genérico a una agenda de citas que llega directo por WhatsApp o por correo, con los datos del cliente listos.",
-      movil: "Versión móvil pensada desde el inicio: portada con impacto, menú de pantalla completa y botón de WhatsApp siempre a la mano.",
-    };
-    const stage = $(".stage");
-    const ba = $(".ba");
-    const range = $("input", ba);
-    const hintEl = $("[data-hint]");
-    const modeBtns = $$(".mode__btn");
-    let mode = "slide";
-    let currentTab = "inicio";
-    range.addEventListener("input", () => ba.style.setProperty("--pos", `${range.value}%`));
-
-    // small hint animation the first time the slider is shown
-    let wiggled = false;
-    const wiggle = () => {
-      if (reduced || wiggled) return;
-      wiggled = true;
-      let t0 = null;
-      const step = (t) => {
-        t0 ??= t;
-        const p = Math.min(1, (t - t0) / 1800);
-        const v = 50 + Math.sin(p * Math.PI * 2) * 18 * (1 - p);
-        ba.style.setProperty("--pos", `${v}%`); range.value = v;
-        if (p < 1) requestAnimationFrame(step);
-      };
-      setTimeout(() => requestAnimationFrame(step), 300);
-    };
-
-    const setMode = () => {
-      const isMovil = currentTab === "movil";
-      stage.dataset.mode = isMovil ? "movil" : mode;
-      modeBtns.forEach((b) => { b.classList.toggle("is-active", !isMovil && b.dataset.mode === mode); b.disabled = isMovil; });
-      hintEl.hidden = isMovil || mode !== "slide";
-    };
-    modeBtns.forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; setMode(); if (mode === "slide") wiggle(); }));
-
-    $$(".tab").forEach((t) => t.addEventListener("click", () => {
-      const key = t.dataset.tab;
-      if (key === currentTab) return;
-      currentTab = key;
-      $$(".tab").forEach((x) => { x.classList.toggle("is-active", x === t); x.setAttribute("aria-selected", x === t); });
-      $("[data-note]").textContent = NOTES[key];
-      if (key !== "movil") {
-        const label = t.textContent.trim();
-        stage.classList.add("is-swapping");
-        setTimeout(() => {
-          const imgs = [];
-          $$("img[data-before]", stage).forEach((img) => { img.src = `img/ba/${key}-antes.webp`; img.alt = `Sitio actual: ${label}`; imgs.push(img); });
-          $$("img[data-after]", stage).forEach((img) => { img.src = `img/ba/${key}-despues.webp`; img.alt = `Sitio renovado: ${label}`; imgs.push(img); });
-          Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : null))).then(() => stage.classList.remove("is-swapping"));
-        }, 200);
-      }
-      setMode();
-    }));
-
-    const seenIO = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      seenIO.disconnect();
-      if (stage.dataset.mode === "slide") wiggle();
-    }, { threshold: 0.6 });
-    seenIO.observe(stage);
-
-    // preload the other sections so tab changes are instant
-    addEventListener("load", () => {
-      ["nosotros", "porque", "servicios", "contacto"].forEach((k) => ["antes", "despues"].forEach((v) => { const i = new Image(); i.src = `img/ba/${k}-${v}.webp`; }));
-    });
-
-    /* CRM showcase tabs */
-    const SHOTS = {
-      embudo: { t: "Embudo de ventas", p: "Ves de un vistazo cuántos clientes hay en cada etapa, cuánto avanza cada uno y cuánto dinero hay en juego.", l: ["Conversión entre cada etapa", "Valor total y ponderado del embudo", "Tasa de éxito y ciclo de venta", "Qué canal de anuncios trae más cierres"] },
-      kanban: { t: "Tablero", p: "Cada cliente es una tarjeta. Arrástrala a la siguiente etapa o pulsa “Avanzar”.", l: ["Temperatura: caliente, tibio o frío", "Alertas de clientes sin responder", "Tiempo en la etapa y próxima cita", "WhatsApp y llamada desde la tarjeta"] },
-      ficha: { t: "Ficha del cliente", p: "Todo lo que necesitas antes de llamar, en un solo lugar.", l: ["Puntaje y siguiente paso sugerido", "Datos de lo que busca y su presupuesto", "Valor de la operación", "Notas del equipo e historial completo"] },
-      calendario: { t: "Calendario", p: "Las citas del sitio web y de los anuncios llegan aquí solas, sin dobles reservas.", l: ["Citas por confirmar arriba, con un clic", "“Confirmar y avisar” por WhatsApp", "Vista del mes y horarios libres del día", "Agendar a mano en cualquier horario"] },
-      enlaces: { t: "Enlaces para anuncios", p: "Copias el enlace del canal y lo pegas en tu anuncio. El sistema sabe de dónde llegó cada cliente.", l: ["Meta (Instagram y Facebook), Google Ads, TikTok y WhatsApp", "Nombre de campaña para medir cada anuncio", "Código QR descargable", "Contador de clientes por canal"] },
-      resumen: { t: "Resumen", p: "Lo más importante del día apenas entras.", l: ["Valor del embudo y tasa de cierre", "Contactos nuevos de la semana", "Próximas citas", "Alertas de clientes que necesitan atención"] },
-    };
-    const showFrame = $(".show__frame");
-    const paintShot = (k) => {
-      const d = SHOTS[k];
-      $("[data-shot-title]").textContent = d.t;
-      $("[data-shot-text]").textContent = d.p;
-      $("[data-shot-list]").innerHTML = d.l.map((x) => `<li>${x}</li>`).join("");
-      $("[data-shot-list]").className = "ticks";
-    };
-    paintShot("embudo");
-    $$(".show__tab").forEach((t) => t.addEventListener("click", () => {
-      $$(".show__tab").forEach((x) => { x.classList.toggle("is-active", x === t); x.setAttribute("aria-selected", x === t); });
-      showFrame.classList.add("is-swapping");
-      setTimeout(() => {
-        const img = $("[data-shot-img]");
-        img.src = `img/crm/${t.dataset.shot}.webp`; img.alt = `${SHOTS[t.dataset.shot].t} del panel admin`;
-        (img.decode ? img.decode().catch(() => {}) : Promise.resolve()).then(() => showFrame.classList.remove("is-swapping"));
-        paintShot(t.dataset.shot);
-      }, 200);
-    }));
-    addEventListener("load", () => Object.keys(SHOTS).forEach((k) => { const i = new Image(); i.src = `img/crm/${k}.webp`; }));
-
-    /* pricing */
-    const form = $("#acepta");
-    const totals = $$("[data-total]");
-    let shown = RENOVACION + SISTEMA + PLANES.anual.precio;
-    const withCrm = () => form.crm.checked;
-    const totalNow = () => RENOVACION + (withCrm() ? SISTEMA : 0) + PLANES[form.plan.value].precio;
-    const animateTo = (target) => {
-      const from = shown, t0 = performance.now(), dur = reduced ? 1 : 700;
-      const tick = (now) => {
-        const p = Math.min(1, (now - t0) / dur);
-        const v = Math.round(from + (target - from) * (1 - Math.pow(1 - p, 3)));
-        totals.forEach((el) => (el.textContent = v));
-        if (p < 1) requestAnimationFrame(tick); else shown = target;
-      };
-      requestAnimationFrame(tick);
-    };
-    const update = () => {
-      const plan = PLANES[form.plan.value];
-      $("[data-plan-label]").innerHTML = `Hosting · ${plan.nombre}<small>${plan.label}</small>`;
-      $("[data-plan-price]").textContent = `$${plan.precio}`;
-      $("[data-then]").textContent = plan.then;
-      $("[data-crm-line]").hidden = !withCrm();
-      $$("[data-crm-only]").forEach((el) => (el.hidden = !withCrm()));
-      animateTo(totalNow());
-    };
-    $$('input[name="plan"], input[name="crm"]').forEach((r) => r.addEventListener("change", update));
-
-    /* accept → WhatsApp */
-    const ok = $(".accept__ok");
-    form.addEventListener("submit", (e) => {
+    // accept → WhatsApp to DGP
+    $("#acc").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = form.nombre.value.trim();
-      const nameField = form.nombre.closest(".field");
-      nameField.classList.toggle("has-error", name.length < 2);
-      if (name.length < 2) { form.nombre.focus(); ok.textContent = "Escribe el nombre de quien aprueba."; return; }
-      if (!form.ok.checked) { form.ok.focus(); ok.textContent = "Marca la casilla para confirmar la aceptación."; return; }
-
-      const plan = PLANES[form.plan.value];
-      const total = totalNow();
-      const text = [
-        "Hola DGP Global Group, acepto la propuesta de renovación del sitio web de JP Real Estate.",
-        "",
-        `• Renovación del sitio web: $${RENOVACION} (pago único)`,
-        withCrm() ? `• Sistema de agenda y embudo de ventas: $${SISTEMA} (pago único)` : "• Sistema de agenda y embudo de ventas: no incluido",
-        `• Hosting: ${plan.nombre} — $${plan.precio}/${plan.periodo}`,
-        `• Total a pagar hoy: $${total} USD`,
-        `• Después: $${plan.precio} cada ${plan.periodo} por el hosting`,
-        "",
-        `Aprobado por: ${name}`,
-        "",
-        "Por favor elaborar la factura. ¡Gracias!",
-      ].join("\n");
-      window.open(`https://wa.me/${DGP_WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-      ok.textContent = "¡Gracias! Abrimos WhatsApp con tu aceptación lista para enviar.";
+      const f = e.target, es = html.dataset.lang === "es";
+      const bad = [f.n, f.c].filter((x) => !x.value.trim());
+      if (!f.ok.checked) bad.push(f.ok);
+      $$(".is-bad", f).forEach((x) => x.classList.remove("is-bad"));
+      if (bad.length) { bad.forEach((x) => x.classList.add("is-bad")); $("#accerr").textContent = es ? "Completa tu nombre y marca la casilla de aceptación." : "Add your name and tick the acceptance box."; bad[0].focus(); return; }
+      $("#accerr").textContent = "";
+      const text = es
+        ? `Hola DGP Global Group, soy ${f.n.value} de ${f.c.value}. Acepto la propuesta de la plataforma BESTON: $1,200 USD, entrega en 7 días${f.host.checked ? ", con el plan de hosting y soporte ($145/año)" : ""}. Por favor envíenme la factura del primer 50% ($600).`
+        : `Hello DGP Global Group, this is ${f.n.value} from ${f.c.value}. I accept the BESTON platform proposal: $1,200 USD, 7-day delivery${f.host.checked ? ", with the hosting & support plan ($145/year)" : ""}. Please send me the invoice for the first 50% ($600).`;
+      window.open(`https://wa.me/12398231738?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
-    form.nombre.addEventListener("input", () => { form.nombre.closest(".field").classList.remove("has-error"); ok.textContent = ""; });
   })();
   </script>
 </body>

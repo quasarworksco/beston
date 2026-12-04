@@ -1,478 +1,235 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JP Real Estate | Bienes raíces en Florida</title>
-  <meta name="description" content="JP Real Estate — Paula Chavez & Juliana Osorio. Compra, venta y alquiler de propiedades en Florida con asesoría cercana, segura y personalizada." />
-  <meta name="theme-color" content="#0a0a0a" />
-  <link rel="canonical" href="https://jprealstate.com/" />
-
-  <!-- Open Graph -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BESTON · Homes to rent and buy on the Costa del Sol</title>
+  <meta name="description" content="Search, compare, reserve and pay online for long-term rentals and properties for sale in Marbella and the Costa del Sol. Interactive prototype of the BESTON platform." />
+  <meta name="theme-color" content="#3d1b11" />
+  <link rel="icon" type="image/png" href="assets/brand/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/brand/icon-180.png" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="JP Real Estate" />
-  <meta property="og:locale" content="es_US" />
-  <meta property="og:url" content="https://jprealstate.com/" />
-  <meta property="og:title" content="JP Real Estate | Tu próxima propiedad comienza aquí" />
-  <meta property="og:description" content="Paula Chavez &amp; Juliana Osorio. Compra, venta y alquiler de propiedades en Florida con asesoría cercana, segura y personalizada." />
-  <meta property="og:image" content="https://jprealstate.com/assets/og-image.jpg" />
-  <meta property="og:image:secure_url" content="https://jprealstate.com/assets/og-image.jpg" />
-  <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="JP Real Estate — Tu próxima propiedad comienza aquí. Compra, venta y alquiler en Florida." />
-
-  <!-- Twitter Card -->
+  <meta property="og:title" content="BESTON · Homes on the Costa del Sol" />
+  <meta property="og:description" content="Long-term rentals and properties for sale in Marbella. Search, compare, reserve and pay online." />
+  <meta property="og:image" content="assets/brand/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="JP Real Estate | Tu próxima propiedad comienza aquí" />
-  <meta name="twitter:description" content="Compra, venta y alquiler de propiedades en Florida con asesoría personalizada." />
-  <meta name="twitter:image" content="https://jprealstate.com/assets/og-image.jpg" />
-  <meta name="twitter:image:alt" content="JP Real Estate — Tu próxima propiedad comienza aquí." />
-  <link rel="icon" type="image/png" href="assets/icon.png" />
-  <link rel="apple-touch-icon" href="assets/icon.png" />
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/inter-tight-latin.woff2" crossorigin />
-  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic-latin.woff2" crossorigin />
-  <link rel="preload" as="image" href="assets/hero-villa-1600.webp" imagesrcset="assets/hero-villa-900.webp 900w, assets/hero-villa-1600.webp 1600w, assets/hero-villa-2000.webp 2000w" imagesizes="100vw" fetchpriority="high" />
-  <link rel="stylesheet" href="styles.css" />
-  <script>document.documentElement.classList.add("js");</script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    "name": "JP Real Estate",
-    "description": "Compra, venta y alquiler de propiedades en Florida con asesoría personalizada.",
-    "url": "https://jprealstate.com/",
-    "telephone": ["+1-321-961-2892", "+1-786-906-2790"],
-    "address": { "@type": "PostalAddress", "addressRegion": "FL", "addressCountry": "US" },
-    "employee": [
-      { "@type": "Person", "name": "Paula Chavez" },
-      { "@type": "Person", "name": "Juliana Osorio" }
-    ]
-  }
-  </script>
+  <link rel="preload" href="assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/img/hero-villa-1600.webp" />
+  <link rel="stylesheet" href="assets/css/beston.css" />
 </head>
 <body>
-
-  <!-- ============ PRELOADER ============ -->
-  <div class="preloader" aria-hidden="true">
-    <div class="preloader__top">
-      <span>JP Real Estate</span>
-      <span>Florida, EE. UU.</span>
-    </div>
-    <div class="preloader__center">
-      <svg class="preloader__houses" viewBox="0 0 460 200" fill="none">
-        <path d="M18 192 V96 L120 14 L172 56" />
-        <path d="M124 192 V100 L226 18 L328 100 V192" />
-        <path d="M276 56 L330 14 L440 100 V192" />
-      </svg>
-    </div>
-    <div class="preloader__bottom">
-      <span class="preloader__tag">Compra · Venta · Alquiler</span>
-      <span class="preloader__count"><span class="preloader__num">0</span><small>%</small></span>
-    </div>
-    <div class="preloader__line"></div>
-  </div>
-
-  <!-- ============ CURSOR ============ -->
-  <div class="cursor" aria-hidden="true">
-    <div class="cursor__blob"></div>
-    <div class="cursor__label"><span></span></div>
-    <div class="cursor__dot"></div>
-  </div>
-  <div class="services-preview" aria-hidden="true">
-    <div class="services-preview__inner">
-      <img data-src="assets/compra.webp" alt="" />
-      <img data-src="assets/venta.webp" alt="" />
-      <img data-src="assets/alquiler.webp" alt="" />
-    </div>
-  </div>
-
-  <!-- ============ NAV ============ -->
-  <header class="nav">
-    <a href="#inicio" class="nav__brand" aria-label="JP Real Estate — inicio">
-      <img src="assets/logo-light.webp" alt="The Team · lpt realty" class="nav__logo" width="126" height="44" />
-      <span class="nav__name">JP Real Estate</span>
-    </a>
-    <nav class="nav__links" aria-label="Principal">
-      <a href="#nosotros" data-hover><span data-text="Nosotros">Nosotros</span></a>
-      <a href="#por-que" data-hover><span data-text="Por qué nosotras">Por qué nosotras</span></a>
-      <a href="#servicios" data-hover><span data-text="Servicios">Servicios</span></a>
-      <a href="#proceso" data-hover><span data-text="Proceso">Proceso</span></a>
-      <a href="#contacto" data-hover><span data-text="Contacto">Contacto</span></a>
-    </nav>
-    <a href="#contacto" class="nav__cta magnetic" data-hover><span>Agenda tu cita</span></a>
-    <button class="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
-  </header>
-
-  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-    <nav>
-      <a href="#nosotros"><small>01</small>Nosotros</a>
-      <a href="#por-que"><small>02</small>Por qué nosotras</a>
-      <a href="#servicios"><small>03</small>Servicios</a>
-      <a href="#proceso"><small>04</small>Proceso</a>
-      <a href="#contacto"><small>05</small>Contacto</a>
-    </nav>
-    <div class="mobile-menu__foot">
-      <a href="tel:+13219612892">321 961-2892</a>
-      <a href="tel:+17869062790">786 906-2790</a>
-      <a href="https://wa.me/13219612892" target="_blank" rel="noopener">WhatsApp</a>
-    </div>
-  </div>
+  <header id="hdr"></header>
 
   <main>
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="inicio">
-      <div class="hero__media">
-        <img src="assets/hero-villa-1600.webp" srcset="assets/hero-villa-900.webp 900w, assets/hero-villa-1600.webp 1600w, assets/hero-villa-2000.webp 2000w" sizes="100vw" alt="Villa moderna con piscina" fetchpriority="high" decoding="async" />
-      </div>
-      <div class="hero__shade"></div>
-
-      <div class="hero__content">
-        <p class="hero__kicker" data-hero><span class="dot"></span> Bienes raíces en Florida</p>
-        <h1 class="hero__title">
-          <span class="line"><span class="line__in">Tu <span class="rotator" aria-live="polite"><span class="rotator__item is-active">próxima propiedad</span><span class="rotator__item">próximo hogar</span><span class="rotator__item">próxima inversión</span></span></span></span>
-          <span class="line"><span class="line__in">comienza <em>aquí.</em></span></span>
-        </h1>
-      </div>
-
-      <div class="hero__foot">
-        <p class="hero__lead" data-hero>Somos un equipo listo para llevarte al hogar que deseas — con transparencia, cercanía y estrategia en cada paso.</p>
-        <div class="hero__actions" data-hero>
-          <a href="#contacto" class="btn btn--light magnetic" data-hover><span class="btn__text" data-text="Contáctanos hoy">Contáctanos hoy</span><span class="btn__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-          <a href="https://wa.me/13219612892" target="_blank" rel="noopener" class="btn btn--outline magnetic" data-hover><span class="btn__text" data-text="WhatsApp">WhatsApp</span></a>
-        </div>
-        <div class="hero__meta" data-hero>
-          <span>Compra</span><span>Venta</span><span>Alquiler</span>
-        </div>
-      </div>
-
-      <a href="#intro" class="hero__scroll" aria-label="Desplazarse hacia abajo" data-hover><span>Scroll</span><i></i></a>
-    </section>
-
-    <!-- ============ INTRO ============ -->
-    <section class="intro" id="intro">
-      <div class="container intro__grid">
-        <p class="label" data-reveal>(01) — JP Real Estate</p>
-        <p class="intro__text" data-words>Somos un equipo listo para llevarte al hogar que deseas. Escuchamos, entendemos y guiamos a cada cliente con <em>transparencia</em> y <em>confianza</em>.</p>
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section class="about" id="nosotros">
-      <div class="container about__grid">
-        <div class="about__visual">
-          <div class="about__frame" data-clip>
-            <img src="assets/equipo.webp" alt="Paula Chavez y Juliana Osorio, fundadoras de JP Real Estate" data-speed="0.12" loading="lazy" decoding="async" />
-          </div>
-          <div class="about__badge" aria-hidden="true">
-            <svg viewBox="0 0 200 200">
-              <defs><path id="circle" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" /></defs>
-              <text><textPath href="#circle">JP REAL STATE · THE TEAM · LPT REALTY · </textPath></text>
-            </svg>
-            <img src="assets/icon.png" alt="" />
-          </div>
-        </div>
-
-        <div class="about__text">
-          <p class="label" data-reveal>(02) — Sobre nosotras</p>
-          <h2 class="h2" data-split>Paula Chavez <em>&amp;</em> Juliana Osorio</h2>
-          <p class="about__lead" data-reveal>Dos mujeres apasionadas por el mundo inmobiliario y comprometidas con acompañarte en uno de los pasos más importantes: encontrar un lugar que realmente se sienta como hogar.</p>
-          <div class="about__cols">
-            <p data-reveal>Cada una de nosotras aporta experiencia, dedicación y una visión humana del negocio, lo que nos permite brindar un servicio cercano, seguro y completamente personalizado.</p>
-            <p data-reveal>Para nosotras no se trata solo de comprar, vender o rentar una propiedad, sino de crear una experiencia positiva donde te sientas respaldado en todo momento.</p>
-          </div>
-          <ul class="values">
-            <li data-reveal><span>01</span>Escuchar</li>
-            <li data-reveal><span>02</span>Entender</li>
-            <li data-reveal><span>03</span>Guiar</li>
-          </ul>
-          <div class="about__sign" data-reveal>
-            <img src="assets/logo-dark.webp" alt="The Team · lpt realty" width="160" height="56" />
-            <a href="#contacto" class="link" data-hover>Conversemos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <div class="marquee__group"><span>Compra</span><i></i><span><em>Venta</em></span><i></i><span>Alquiler</span><i></i><span><em>Florida</em></span><i></i><span>Residencial</span><i></i><span><em>Comercial</em></span><i></i></div>
-        <div class="marquee__group"><span>Compra</span><i></i><span><em>Venta</em></span><i></i><span>Alquiler</span><i></i><span><em>Florida</em></span><i></i><span>Residencial</span><i></i><span><em>Comercial</em></span><i></i></div>
-      </div>
-    </div>
-
-    <!-- ============ WHY US ============ -->
-    <section class="why" id="por-que">
-      <div class="container why__grid">
-        <div class="why__head">
-          <p class="label label--light" data-reveal>(03) — ¿Por qué con nosotras?</p>
-          <h2 class="h2" data-split>Transparencia, compromiso y <em>resultados.</em></h2>
-          <p class="why__sub" data-reveal>Desde la primera consulta hasta la entrega de llaves, estamos contigo en cada paso.</p>
-        </div>
-
-        <div class="why__list">
-          <article class="why__item" data-reveal>
-            <span class="why__num">01</span>
-            <div>
-              <h3>Confianza y trayectoria</h3>
-              <p>Nuestra experiencia en el mercado nos permite ofrecerte un acompañamiento seguro y confiable, cuidando cada detalle del proceso para que tomes decisiones informadas.</p>
-            </div>
-          </article>
-          <article class="why__item" data-reveal>
-            <span class="why__num">02</span>
-            <div>
-              <h3>Asesoramiento personalizado</h3>
-              <p>Cada cliente tiene necesidades únicas. Adaptamos el servicio a tu presupuesto, tus prioridades y tu estilo de vida, con información clara y estrategias modernas.</p>
-            </div>
-          </article>
-          <article class="why__item" data-reveal>
-            <span class="why__num">03</span>
-            <div>
-              <h3>Amplio catálogo de propiedades</h3>
-              <p>Selección residencial y comercial en zonas estratégicas: desde apartamentos modernos hasta exclusivas casas familiares. Actualizamos constantemente nuestras oportunidades.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="container stats">
-        <div class="stat" data-reveal><strong><span data-count="2">2</span></strong><p>Asesoras dedicadas a ti</p></div>
-        <div class="stat" data-reveal><strong><span data-count="3">3</span></strong><p>Servicios: compra, venta y alquiler</p></div>
-        <div class="stat" data-reveal><strong><span data-count="100">100</span>%</strong><p>Atención personalizada</p></div>
-        <div class="stat" data-reveal><strong>FL</strong><p>Florida, nuestro mercado y nuestro hogar</p></div>
-      </div>
-    </section>
-
-    <!-- ============ SERVICES ============ -->
-    <section class="services" id="servicios">
+    <section class="hero">
+      <div class="hero__bg"><img src="assets/img/hero-villa-1600.webp" srcset="assets/img/hero-villa-900.webp 900w, assets/img/hero-villa-1600.webp 1600w, assets/img/hero-villa-2000.webp 1800w" sizes="100vw" alt="" /></div>
       <div class="container">
-        <div class="services__head">
-          <p class="label" data-reveal>(04) — Servicios</p>
-          <h2 class="h2" data-split>Lo que hacemos <em>por ti</em></h2>
-        </div>
+        <h1 data-i="hero_title"></h1>
+        <p class="hero__sub" data-i="hero_sub"></p>
 
-        <ul class="services__list">
-          <li class="srow" data-index="0">
-            <a href="#contacto" data-interest="Compra">
-              <span class="srow__num">01</span>
-              <span class="srow__title">Compra</span>
-              <span class="srow__desc">Encontramos la propiedad que se ajusta a tu vida y presupuesto: búsqueda, visitas, negociación y cierre.</span>
-              <span class="srow__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-              <img class="srow__img" src="assets/compra.webp" alt="Casa blanca moderna con piscina" loading="lazy" />
-            </a>
-          </li>
-          <li class="srow" data-index="1">
-            <a href="#contacto" data-interest="Venta">
-              <span class="srow__num">02</span>
-              <span class="srow__title">Venta</span>
-              <span class="srow__desc">Posicionamos tu propiedad con presentación profesional y marketing moderno para venderla al mejor valor.</span>
-              <span class="srow__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-              <img class="srow__img" src="assets/venta.webp" alt="Casa contemporánea al atardecer" loading="lazy" />
-            </a>
-          </li>
-          <li class="srow" data-index="2">
-            <a href="#contacto" data-interest="Alquiler">
-              <span class="srow__num">03</span>
-              <span class="srow__title">Alquiler</span>
-              <span class="srow__desc">Rentar o encontrar dónde vivir, con procesos claros, opciones verificadas y acompañamiento sin complicaciones.</span>
-              <span class="srow__arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>
-              <img class="srow__img" src="assets/alquiler.webp" alt="Sala moderna y luminosa" loading="lazy" />
-            </a>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ============ PROCESS ============ -->
-    <section class="process" id="proceso">
-      <div class="container">
-        <div class="process__head">
-          <p class="label" data-reveal>(05) — Cómo trabajamos</p>
-          <h2 class="h2" data-split>Un proceso simple, <em>sin complicaciones.</em></h2>
-        </div>
-        <ol class="steps">
-          <li class="step" data-reveal>
-            <span class="step__bar"><i></i></span>
-            <span class="step__num">01</span>
-            <h3>Primera consulta</h3>
-            <p>Te escuchamos: qué buscas, tu presupuesto, tus tiempos y tus prioridades.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step__bar"><i></i></span>
-            <span class="step__num">02</span>
-            <h3>Estrategia a tu medida</h3>
-            <p>Seleccionamos opciones o preparamos tu propiedad con un plan claro y personalizado.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step__bar"><i></i></span>
-            <span class="step__num">03</span>
-            <h3>Visitas y negociación</h3>
-            <p>Te acompañamos en cada visita y negociamos por ti con transparencia.</p>
-          </li>
-          <li class="step" data-reveal>
-            <span class="step__bar"><i></i></span>
-            <span class="step__num">04</span>
-            <h3>Entrega de llaves</h3>
-            <p>Cuidamos el cierre hasta el final. Y seguimos aquí para lo que necesites.</p>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- ============ HORIZONTAL GALLERY ============ -->
-    <section class="hgallery" id="estilos">
-      <div class="hgallery__pin">
-        <div class="hgallery__head container">
-          <p class="label label--light">(06) — Estilos de vida en Florida</p>
-          <div class="hgallery__progress"><i></i></div>
-        </div>
-        <div class="hgallery__track">
-          <div class="hgallery__title">
-            <h2 class="h2">Residencial &amp; <em>comercial</em>, en zonas estratégicas.</h2>
+        <form class="searchbox" id="sb" autocomplete="off">
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-op="rent" data-i="tab_rent"></button>
+            <button type="button" role="tab" aria-selected="false" data-op="sale" data-i="tab_buy"></button>
           </div>
-          <figure class="hcard" data-cursor="Ver"><div class="hcard__img"><img src="assets/g-piscina.webp" alt="Casa familiar con piscina y palmeras" loading="lazy" /></div><figcaption><span>Casas familiares</span><small>01</small></figcaption></figure>
-          <figure class="hcard hcard--tall" data-cursor="Ver"><div class="hcard__img"><img src="assets/fl-casa1.webp" alt="Casa de estilo mediterráneo en Florida" loading="lazy" /></div><figcaption><span>Estilo Florida</span><small>02</small></figcaption></figure>
-          <figure class="hcard" data-cursor="Ver"><div class="hcard__img"><img src="assets/g-moderna.webp" alt="Residencia moderna con piscina" loading="lazy" /></div><figcaption><span>Diseño moderno</span><small>03</small></figcaption></figure>
-          <figure class="hcard hcard--tall" data-cursor="Ver"><div class="hcard__img"><img src="assets/g-sala.webp" alt="Interior de sala amplia" loading="lazy" /></div><figcaption><span>Apartamentos</span><small>04</small></figcaption></figure>
-          <figure class="hcard" data-cursor="Ver"><div class="hcard__img"><img src="assets/fl-casa2.webp" alt="Casa residencial con garaje doble" loading="lazy" /></div><figcaption><span>Primer hogar</span><small>05</small></figcaption></figure>
-          <figure class="hcard hcard--tall" data-cursor="Ver"><div class="hcard__img"><img src="assets/comercial.webp" alt="Edificios comerciales modernos" loading="lazy" /></div><figcaption><span>Comercial</span><small>06</small></figcaption></figure>
-          <figure class="hcard" data-cursor="Ver"><div class="hcard__img"><img src="assets/g-madera.webp" alt="Casa contemporánea de madera y vidrio" loading="lazy" /></div><figcaption><span>Exclusivas</span><small>07</small></figcaption></figure>
-          <a href="#contacto" class="hcard hcard--cta" data-cursor="Ir">
-            <span>¿Ninguna es la tuya todavía?</span>
-            <strong>Cuéntanos qué buscas</strong>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CTA BAND ============ -->
-    <section class="band">
-      <div class="band__media" data-expand>
-        <img src="assets/g-blanca.webp" alt="" loading="lazy" />
-        <div class="band__shade"></div>
-      </div>
-      <div class="band__content container">
-        <p class="label label--light" data-reveal>Comunícate con nosotras</p>
-        <h2 class="band__title" data-split>Agendemos <em>tu cita.</em></h2>
-        <p data-reveal>Nos encanta recibir a nuestros clientes. Para brindarte el mejor servicio, agenda tu espacio llenando el formulario o escribiéndonos.</p>
-        <div class="band__actions" data-reveal>
-          <a href="#contacto" class="btn btn--light magnetic" data-hover><span class="btn__text" data-text="Agenda tu cita hoy">Agenda tu cita hoy</span><span class="btn__icon"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-          <a href="tel:+13219612892" class="btn btn--outline magnetic" data-hover><span class="btn__text" data-text="Llamar ahora">Llamar ahora</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="contact" id="contacto">
-      <div class="container contact__grid">
-        <div class="contact__info">
-          <p class="label" data-reveal>(07) — Contacto</p>
-          <h2 class="h2" data-split>Envíanos un <em>mensaje.</em></h2>
-          <p class="contact__lead" data-reveal>Cuéntanos qué necesitas y te respondemos lo antes posible. Tu próximo paso empieza con una conversación.</p>
-
-          <ul class="contact__list">
-            <li data-reveal><small>Teléfonos</small>
-              <a href="tel:+13219612892" data-hover>321 961-2892</a>
-              <a href="tel:+17869062790" data-hover>786 906-2790</a></li>
-            <li data-reveal><small>WhatsApp</small><a href="https://wa.me/13219612892" target="_blank" rel="noopener" data-hover>Escríbenos directo ↗</a></li>
-            <li data-reveal><small>Ubicación</small><span>Florida, EE. UU.</span></li>
-          </ul>
-        </div>
-
-        <form class="form" id="cita-form" novalidate data-reveal>
-          <div class="form__head">
-            <h3>Agenda tu cita hoy</h3>
-            <p>Te contactaremos para confirmar tu espacio.</p>
-          </div>
-
-          <fieldset class="form__chips">
-            <legend>Me interesa</legend>
-            <label data-hover><input type="radio" name="interes" value="Compra" checked /><span>Compra</span></label>
-            <label data-hover><input type="radio" name="interes" value="Venta" /><span>Venta</span></label>
-            <label data-hover><input type="radio" name="interes" value="Alquiler" /><span>Alquiler</span></label>
-          </fieldset>
-
-          <div class="field">
-            <input id="f-name" name="nombre" type="text" placeholder=" " autocomplete="name" required />
-            <label for="f-name">Nombre*</label>
-            <span class="field__err">Escribe tu nombre</span>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <input id="f-email" name="correo" type="email" placeholder=" " autocomplete="email" required />
-              <label for="f-email">Correo electrónico*</label>
-              <span class="field__err">Correo no válido</span>
+          <div class="sb__row">
+            <div class="sb__field">
+              <label for="sb-where" data-i="f_where"></label>
+              <input id="sb-where" name="where" data-i-ph="f_where_ph" role="combobox" aria-expanded="false" aria-controls="sb-sug" />
+              <div class="sb__suggest" id="sb-sug" role="listbox"></div>
             </div>
-            <div class="field">
-              <input id="f-phone" name="telefono" type="tel" placeholder=" " autocomplete="tel" required />
-              <label for="f-phone">Número de teléfono*</label>
-              <span class="field__err">Escribe tu teléfono</span>
+            <div class="sb__field">
+              <label for="sb-type" data-i="f_type"></label>
+              <select id="sb-type" name="type"></select>
             </div>
+            <div class="sb__field">
+              <label for="sb-max" data-i="f_budget"></label>
+              <select id="sb-max" name="max"></select>
+            </div>
+            <div class="sb__field">
+              <label for="sb-beds" data-i="f_beds"></label>
+              <select id="sb-beds" name="beds"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+            </div>
+            <button class="btn btn--dark sb__go" type="submit" data-i="f_search"></button>
           </div>
-          <div class="form__booking">
-            <p class="form__label">Elige día y hora para tu cita*</p>
-            <div data-booking></div>
-            <p class="form__tz">Horarios en hora de Florida (ET).</p>
+          <div class="ai-row">
+            <span class="ai-row__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg><span data-i="ai_label"></span></span>
+            <input id="ai-q" data-i-ph="ai_ph" aria-label="AI search" />
+            <button class="btn btn--gold btn--sm" type="button" id="ai-go" data-i="ai_go"></button>
           </div>
-          <div class="field">
-            <textarea id="f-msg" name="mensaje" rows="3" placeholder=" "></textarea>
-            <label for="f-msg">Cuéntanos qué buscas (opcional)</label>
-          </div>
-
-          <div class="form__actions">
-            <button type="submit" value="whatsapp" class="btn btn--dark magnetic" data-hover><span class="btn__text" data-text="Enviar por WhatsApp">Enviar por WhatsApp</span><span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>
-            <button type="submit" value="correo" class="btn btn--line magnetic" data-hover><span class="btn__text" data-text="Enviar por correo">Enviar por correo</span><span class="btn__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg></span></button>
-          </div>
-          <p class="form__note">Tu cita queda reservada y se abrirá WhatsApp o tu app de correo con el mensaje listo para JP Real Estate.</p>
-          <div class="form__ok" role="status" aria-live="polite"></div>
+          <p class="ai-hint" data-i="ai_hint"></p>
         </form>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="Why BESTON">
+      <ul class="container">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span data-i="trust_1"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span data-i="trust_2"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></svg><span data-i="trust_3"></span></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-i="trust_4"></span></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <div><h2 class="h2" data-i="feat_title"></h2><p data-i="feat_sub"></p></div>
+          <div class="seg" role="group" aria-label="Filter featured">
+            <button type="button" aria-pressed="true" data-feat="" data-i="all"></button>
+            <button type="button" aria-pressed="false" data-feat="rent" data-i="op_rent"></button>
+            <button type="button" aria-pressed="false" data-feat="sale" data-i="op_sale"></button>
+          </div>
+        </div>
+        <div class="grid" id="featured"></div>
+        <p style="margin-top:28px"><a class="link-arrow" href="search/" data-i="see_all"></a></p>
+      </div>
+    </section>
+
+    <section class="section section--sand">
+      <div class="container">
+        <div class="section__head"><h2 class="h2" data-i="dest_title"></h2></div>
+        <div class="dest" id="dest"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head"><h2 class="h2" data-i="how_title"></h2></div>
+        <div class="how">
+          <article><h3 data-i="how_1t"></h3><p data-i="how_1d"></p></article>
+          <article><h3 data-i="how_2t"></h3><p data-i="how_2d"></p></article>
+          <article><h3 data-i="how_3t"></h3><p data-i="how_3d"></p></article>
+          <article><h3 data-i="how_4t"></h3><p data-i="how_4d"></p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="container">
+        <div class="owner">
+          <div class="owner__txt">
+            <h2 class="h2" style="color:#fff" data-i="owner_title"></h2>
+            <p data-i="owner_sub"></p>
+            <a class="btn btn--gold btn--lg" href="admin/" data-i="owner_cta"></a>
+          </div>
+          <img src="assets/img/g-moderna.webp" alt="" loading="lazy" width="1200" height="900" />
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <img src="assets/logo-light.webp" alt="The Team · lpt realty" width="160" height="56" loading="lazy" />
-          <p>Somos un equipo listo para llevarte al hogar que deseas.</p>
-        </div>
-        <nav class="footer__nav" aria-label="Pie de página">
-          <small>Menú</small>
-          <a href="#nosotros" data-hover>Nosotros</a>
-          <a href="#servicios" data-hover>Servicios</a>
-          <a href="#proceso" data-hover>Proceso</a>
-          <a href="#contacto" data-hover>Contacto</a>
-        </nav>
-        <div class="footer__contact">
-          <small>Contacto</small>
-          <a href="tel:+13219612892" data-hover>321 961-2892</a>
-          <a href="tel:+17869062790" data-hover>786 906-2790</a>
-          <a href="https://wa.me/13219612892" target="_blank" rel="noopener" data-hover>WhatsApp</a>
-          <span>Florida, EE. UU.</span>
-        </div>
-      </div>
-      <div class="footer__big" aria-hidden="true"><span>JP</span><span>Real</span><span>Estate</span></div>
-      <div class="footer__bottom">
-        <p>© <span id="year">2026</span> JP Real Estate — Todos los derechos reservados.</p>
-        <p class="footer__by">Diseñado por <a href="https://dgpglobalgroup.com" target="_blank" rel="noopener" data-hover>DGP Global Group</a></p>
-        <a href="#inicio" class="to-top" data-hover>Volver arriba ↑</a>
-      </div>
-    </div>
-  </footer>
+  <footer id="ftr"></footer>
 
-  <a href="https://wa.me/13219612892" class="wa-float" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" data-hover>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 1.9 17.7L.3 23.7l6.2-1.6A11.8 11.8 0 0 0 20.5 3.5ZM12 21.6c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.6Zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1a8 8 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3Z"/></svg>
-  </a>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+  (() => {
+    const B = window.Beston, { $, $$, t, i, esc } = B;
+    B.init();
 
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
-  <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="main.js" defer></script>
-  <script src="assets/js/config.js" defer></script>
-  <script type="module" src="assets/js/site-booking.js"></script>
+    let op = "rent", featOp = "";
+    const BUDGET = {
+      rent: [1500, 2000, 3000, 5000, 10000, 20000],
+      sale: [500000, 1000000, 2000000, 3000000, 5000000, 15000000],
+    };
+    const AREA_LIST = [["marbella", "Marbella", "all areas"], ...Object.entries(B.AREAS).map(([k, a]) => [k, a.name, ""])];
+
+    function fillSelects() {
+      const ty = $("#sb-type"), mx = $("#sb-max");
+      const tv = ty.value, mv = mx.value;
+      ty.innerHTML = `<option value="">${t("f_any")}</option>` + B.TYPES.filter((x) => op === "sale" || !["plot", "mansion"].includes(x)).map((x) => `<option value="${x}">${B.typeName(x)}</option>`).join("");
+      mx.innerHTML = `<option value="">${t("f_any")}</option>` + BUDGET[op].map((v) => `<option value="${v}">${i.money(v, { compact: true })}${op === "rent" ? t("per_month") : ""}</option>`).join("");
+      ty.value = [...ty.options].some((o) => o.value === tv) ? tv : "";
+      mx.value = [...mx.options].some((o) => o.value === mv) ? mv : "";
+    }
+
+    function renderFeatured() {
+      const list = B.LISTINGS.filter((l) => l.featured && (!featOp || l.op === featOp)).slice(0, 6);
+      $("#featured").innerHTML = list.map(B.card).join("");
+    }
+
+    function renderDest() {
+      const pick = [["golden-mile", "hero-villa-1600"], ["puerto-banus", "alquiler"], ["benahavis", "g-blanca"], ["estepona", "compra"], ["sotogrande", "g-madera"], ["malaga", "g-sala"]];
+      $("#dest").innerHTML = pick.map(([k, img]) => {
+        const n = B.LISTINGS.filter((l) => l.area === k || (k === "golden-mile" && ["sierra-blanca", "marbella-centro"].includes(l.area))).length;
+        const area = k === "golden-mile" ? "marbella" : k;
+        const name = k === "golden-mile" ? "Marbella" : B.areaName(k);
+        return `<a href="search/?area=${area}"><img src="assets/img/${img}.webp" alt="" loading="lazy" /><span><b>${esc(name)}</b><small>${k === "golden-mile" ? B.LISTINGS.filter((l) => ["golden-mile","puerto-banus","nueva-andalucia","sierra-blanca","marbella-centro","elviria"].includes(l.area)).length : n} ${t("dest_props")}</small></span></a>`;
+      }).join("");
+    }
+
+    B.onRender(() => { fillSelects(); renderFeatured(); renderDest(); });
+
+    // tabs
+    $$(".tabs button").forEach((b) => b.addEventListener("click", () => {
+      op = b.dataset.op;
+      $$(".tabs button").forEach((x) => x.setAttribute("aria-selected", x === b));
+      fillSelects();
+    }));
+
+    // featured filter
+    $$("[data-feat]").forEach((b) => b.addEventListener("click", () => {
+      featOp = b.dataset.feat;
+      $$("[data-feat]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      renderFeatured();
+    }));
+
+    // where autocomplete
+    const where = $("#sb-where"), sug = $("#sb-sug");
+    let chosenArea = "", active = -1;
+    const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    function showSug() {
+      const q = norm(where.value.trim());
+      const items = AREA_LIST.filter(([k, n]) => !q || norm(n).includes(q)).slice(0, 7);
+      active = -1;
+      sug.innerHTML = items.map(([k, n, s]) => {
+        const c = k === "marbella" ? B.filter({ area: ["marbella"] }).length : B.LISTINGS.filter((l) => l.area === k).length;
+        return `<button type="button" role="option" data-k="${k}" data-n="${esc(n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>${esc(n)}<small>${c}</small></button>`;
+      }).join("");
+      sug.classList.toggle("is-on", items.length > 0);
+      where.setAttribute("aria-expanded", items.length > 0);
+    }
+    where.addEventListener("focus", showSug);
+    where.addEventListener("input", () => { chosenArea = ""; showSug(); });
+    where.addEventListener("keydown", (e) => {
+      const opts = $$("button", sug);
+      if (!opts.length) return;
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        active = (active + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+        opts.forEach((o, n) => o.classList.toggle("is-active", n === active));
+      } else if (e.key === "Enter" && active >= 0) { e.preventDefault(); opts[active].click(); }
+      else if (e.key === "Escape") sug.classList.remove("is-on");
+    });
+    sug.addEventListener("mousedown", (e) => e.preventDefault());
+    sug.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      chosenArea = b.dataset.k; where.value = b.dataset.n; sug.classList.remove("is-on"); where.setAttribute("aria-expanded", "false");
+    });
+    where.addEventListener("blur", () => setTimeout(() => sug.classList.remove("is-on"), 120));
+
+    $("#sb").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!chosenArea && where.value.trim()) {
+        const q = norm(where.value.trim());
+        const m = AREA_LIST.find(([k, n]) => norm(n).includes(q));
+        if (m) chosenArea = m[0];
+      }
+      const c = { op, type: $("#sb-type").value ? [$("#sb-type").value] : [], area: chosenArea ? [chosenArea] : [], max: +$("#sb-max").value || 0, beds: +$("#sb-beds").value || 0 };
+      location.href = "search/?" + B.critToQuery(c);
+    });
+
+    // AI search
+    const goAI = () => {
+      const q = $("#ai-q").value.trim();
+      if (!q) { $("#ai-q").focus(); return; }
+      location.href = "search/?" + B.critToQuery(B.parse(q)) + "&ai=" + encodeURIComponent(q);
+    };
+    $("#ai-go").addEventListener("click", goAI);
+    $("#ai-q").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); goAI(); } });
+  })();
+  </script>
 </body>
 </html>

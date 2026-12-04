@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Search properties · BESTON</title>
+  <meta name="description" content="Long-term rentals and properties for sale on the Costa del Sol, with advanced filters, map search and comparison." />
+  <meta name="theme-color" content="#3d1b11" />
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
+  <link rel="stylesheet" href="../assets/css/beston.css" />
+</head>
+<body>
+  <header id="hdr"></header>
+  <main class="container">
+    <div class="s-top">
+      <div class="s-bar">
+        <h1><span id="count">0</span> <span data-i="res_title"></span><small id="subtitle"></small></h1>
+        <div class="s-ctrl">
+          <button type="button" class="btn btn--ghost btn--sm filters-toggle" id="ftoggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span data-i="filters"></span></button>
+          <label class="sel"><span class="sr-only" data-i="sort"></span><select id="sort"></select></label>
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" aria-pressed="true" data-view="list" data-i="list"></button>
+            <button type="button" aria-pressed="false" data-view="map" data-i="map"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="s-layout">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div class="filters__head"><h2 data-i="filters"></h2><button type="button" id="clear" data-i="clear"></button></div>
+        <div class="fgroup"><h3 data-i="op"></h3><div class="pills" id="f-op"></div></div>
+        <div class="fgroup"><h3 data-i="price"></h3><div class="histo" id="histo" aria-hidden="true"></div>
+          <div class="range2"><label><span data-i="min"></span><input type="number" id="f-min" inputmode="numeric" min="0" step="100" /></label><label><span data-i="max"></span><input type="number" id="f-max" inputmode="numeric" min="0" step="100" /></label></div>
+        </div>
+        <div class="fgroup"><h3 data-i="f_type"></h3><div id="f-type"></div></div>
+        <div class="fgroup"><h3 data-i="f_beds"></h3><div class="pills" id="f-beds"></div></div>
+        <div class="fgroup"><h3 data-i="baths"></h3><div class="pills" id="f-baths"></div></div>
+        <div class="fgroup"><h3 data-i="area"></h3><div id="f-area"></div></div>
+        <div class="fgroup"><h3 data-i="features"></h3><div id="f-feat"></div></div>
+        <button type="button" class="btn btn--dark btn--block filters-toggle" id="fclose" style="margin-top:8px"><span id="fclose-n"></span></button>
+      </aside>
+
+      <section class="results" aria-live="polite">
+        <div id="ainote"></div>
+        <div class="chips-active" id="chips"></div>
+        <div id="out"></div>
+      </section>
+    </div>
+  </main>
+  <footer id="ftr"></footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+  (() => {
+    const B = window.Beston, { $, $$, t, i, esc } = B;
+    const qs = new URLSearchParams(location.search);
+    let c = B.queryToCrit(location.search);
+    const aiQ = qs.get("ai");
+    const savedOnly = qs.get("saved") === "1";
+    let view = "list", map, markers = {};
+    B.init({ active: c.op });
+
+    const sync = () => {
+      const q = B.critToQuery(c);
+      history.replaceState(null, "", "?" + q + (savedOnly ? (q ? "&" : "") + "saved=1" : ""));
+    };
+
+    function results() {
+      let r = B.filter(c);
+      if (savedOnly) { const f = B.favs(); r = r.filter((l) => f.includes(l.id)); }
+      return r;
+    }
+
+    function controls() {
+      $("#sort").innerHTML = [["rec", "sort_rec"], ["lo", "sort_lo"], ["hi", "sort_hi"], ["new", "sort_new"], ["rate", "sort_rate"]].map(([v, k]) => `<option value="${v}" ${c.sort === v ? "selected" : ""}>${t(k)}</option>`).join("");
+      $("#f-op").innerHTML = [["", "f_any"], ["rent", "op_rent"], ["sale", "op_sale"]].map(([v, k]) => `<button type="button" aria-pressed="${c.op === v}" data-v="${v}">${t(k)}</button>`).join("");
+      const pills = (id, val) => ($(id).innerHTML = ["", 1, 2, 3, 4, 5].map((n) => `<button type="button" aria-pressed="${(val || "") == n}" data-v="${n}">${n ? n + "+" : t("f_any")}</button>`).join(""));
+      pills("#f-beds", c.beds); pills("#f-baths", c.baths);
+      const count = (fn) => B.LISTINGS.filter((l) => (!c.op || l.op === c.op) && fn(l)).length;
+      $("#f-type").innerHTML = B.TYPES.map((ty) => `<label class="chk"><input type="checkbox" value="${ty}" ${c.type.includes(ty) ? "checked" : ""} />${B.typeName(ty)}<small>${count((l) => l.type === ty)}</small></label>`).join("");
+      const areas = [["marbella", "Marbella"], ...Object.entries(B.AREAS).map(([k, a]) => [k, a.name])];
+      $("#f-area").innerHTML = areas.map(([k, n]) => `<label class="chk"><input type="checkbox" value="${k}" ${c.area.includes(k) ? "checked" : ""} />${esc(n)}<small>${k === "marbella" ? B.filter({ op: c.op, area: ["marbella"] }).length : count((l) => l.area === k)}</small></label>`).join("");
+      $("#f-feat").innerHTML = B.FEATS.map((f) => `<label class="chk"><input type="checkbox" value="${f}" ${c.f.includes(f) ? "checked" : ""} />${t("ft_" + f)}<small>${count((l) => l.f.includes(f))}</small></label>`).join("");
+      $("#f-min").value = c.min || ""; $("#f-max").value = c.max || "";
+      $("#f-min").placeholder = c.op === "rent" ? "1.000" : "100.000";
+      $("#f-max").placeholder = c.op === "rent" ? "20.000" : "15.000.000";
+      // histogram of prices in current op
+      const ps = B.LISTINGS.filter((l) => !c.op || l.op === c.op).map((l) => Math.log10(l.price));
+      const lo = Math.min(...ps), hi = Math.max(...ps), bins = Array(16).fill(0);
+      ps.forEach((p) => bins[Math.min(15, Math.floor(((p - lo) / (hi - lo || 1)) * 16))]++);
+      const mx = Math.max(...bins);
+      $("#histo").innerHTML = bins.map((b, n) => {
+        const v = Math.pow(10, lo + ((n + 0.5) / 16) * (hi - lo));
+        const on = (!c.min || v >= c.min) && (!c.max || v <= c.max);
+        return `<i class="${on ? "on" : ""}" style="height:${b ? 12 + (b / mx) * 88 : 6}%"></i>`;
+      }).join("");
+    }
+
+    function chips() {
+      const ch = [];
+      if (c.op) ch.push(["op", t("op_" + c.op)]);
+      c.type.forEach((x) => ch.push(["type:" + x, B.typeName(x)]));
+      c.area.forEach((x) => ch.push(["area:" + x, x === "marbella" ? "Marbella" : B.areaName(x)]));
+      if (c.min) ch.push(["min", "≥ " + i.money(c.min, { compact: true })]);
+      if (c.max) ch.push(["max", "≤ " + i.money(c.max, { compact: true })]);
+      if (c.beds) ch.push(["beds", c.beds + "+ " + t("beds")]);
+      if (c.baths) ch.push(["baths", c.baths + "+ " + t("bath")]);
+      c.f.forEach((x) => ch.push(["f:" + x, t("ft_" + x)]));
+      $("#chips").innerHTML = ch.map(([k, l]) => `<button type="button" data-rm="${k}">${esc(l)}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`).join("");
+    }
+
+    function render() {
+      const r = results();
+      $("#count").textContent = r.length;
+      $("#subtitle").textContent = savedOnly ? t("nav_saved") : (c.area.length ? c.area.map((a) => (a === "marbella" ? "Marbella" : B.areaName(a))).join(", ") : "Costa del Sol") + (c.op ? " · " + t("op_" + c.op) : "");
+      $("#fclose-n").textContent = `${t("f_search")} (${r.length})`;
+      $("#ainote").innerHTML = aiQ ? `<div class="ai-note">${B.ICON.spark}<div><b>BESTON AI</b> · “${esc(aiQ)}”</div></div>` : "";
+      chips();
+      if (view === "list") {
+        $("#out").innerHTML = r.length ? `<div class="grid">${r.map(B.card).join("")}</div>` : `<div class="empty"><p>${t("no_results")}</p><button type="button" class="btn btn--dark btn--sm" id="clear2">${t("clear")}</button></div>`;
+        const c2 = $("#clear2"); if (c2) c2.addEventListener("click", clearAll);
+      } else renderMap(r);
+    }
+
+    function renderMap(r) {
+      if (!$("#map")) $("#out").innerHTML = `<div class="mapwrap"><div id="map"></div></div>`;
+      B.leaflet().then((L) => {
+        if (!map || !document.getElementById("map")._leaflet_id) {
+          map = L.map("map", { scrollWheelZoom: true }).setView([36.52, -4.95], 10);
+          L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors", maxZoom: 19 }).addTo(map);
+        }
+        Object.values(markers).forEach((m) => m.remove()); markers = {};
+        r.forEach((l) => {
+          const icon = L.divIcon({ className: "", html: `<span class="mpin">${i.money(l.price, { compact: true })}</span>`, iconSize: [0, 0] });
+          const m = L.marker(B.pos(l), { icon }).addTo(map).bindPopup(`<a class="mpop" href="../property/?id=${l.id}"><img src="${l.img[0]}" alt="" /><div><b>${esc(i.pick(l.t))}</b><span class="price" style="font-size:16px">${B.price(l, true)}</span></div></a>`);
+          markers[l.id] = m;
+        });
+        if (r.length) map.fitBounds(L.latLngBounds(r.map(B.pos)), { padding: [50, 50], maxZoom: 13 });
+        setTimeout(() => map.invalidateSize(), 50);
+      }).catch(() => { $("#out").innerHTML = `<div class="empty">Map could not load.</div>`; });
+    }
+
+    const update = () => { sync(); controls(); render(); };
+    const clearAll = () => { c = { op: c.op, type: [], area: [], f: [], max: 0, min: 0, beds: 0, baths: 0, size: 0, sort: c.sort }; update(); };
+
+    B.onRender(() => { controls(); render(); });
+
+    // events
+    $("#sort").addEventListener("change", (e) => { c.sort = e.target.value; update(); });
+    $("#f-op").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; c.op = b.dataset.v; c.min = c.max = 0; update(); });
+    $("#f-beds").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; c.beds = +b.dataset.v; update(); });
+    $("#f-baths").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; c.baths = +b.dataset.v; update(); });
+    const listBox = (id, key) => $(id).addEventListener("change", () => { c[key] = $$(id + " input:checked").map((x) => x.value); update(); });
+    listBox("#f-type", "type"); listBox("#f-area", "area"); listBox("#f-feat", "f");
+    ["#f-min", "#f-max"].forEach((id) => $(id).addEventListener("change", () => { c.min = +$("#f-min").value || 0; c.max = +$("#f-max").value || 0; update(); }));
+    $("#clear").addEventListener("click", clearAll);
+    $("#chips").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-rm]"); if (!b) return;
+      const [k, v] = b.dataset.rm.split(":");
+      if (v) c[k] = c[k].filter((x) => x !== v); else c[k] = k === "op" ? "" : 0;
+      update();
+    });
+    $$("[data-view]").forEach((b) => b.addEventListener("click", () => {
+      view = b.dataset.view;
+      $$("[data-view]").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      $("#out").innerHTML = ""; map = null;
+      render();
+    }));
+    const fl = $("#filters");
+    $("#ftoggle").addEventListener("click", () => fl.classList.add("is-open"));
+    $("#fclose").addEventListener("click", () => fl.classList.remove("is-open"));
+    document.addEventListener("bst:fav", () => { if (savedOnly) render(); });
+  })();
+  </script>
+</body>
+</html>

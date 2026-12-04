@@ -1,12 +1,18 @@
-# JP Real Estate — sitio web
+# BESTON · Plataforma inmobiliaria (prototipo)
 
-Rediseño del sitio de JP Real Estate (Paula Chavez & Juliana Osorio · The Team | lpt realty).
+Prototipo interactivo de BESTON (Marbella, Costa del Sol): alquileres de larga duración y venta de propiedades, con búsqueda, comparador, reserva y pago online, IA y panel de administración. Preparado por DGP Global Group.
 
-Sitio estático, sin dependencias: abre `index.html` o publícalo en cualquier hosting estático (GitHub Pages, Netlify, Vercel).
+Es una demo visual: los anuncios son datos de ejemplo, el pago es una simulación (no pide ni guarda tarjetas) y los cambios del panel se guardan solo en el navegador (localStorage).
 
-- `index.html` — estructura y contenido
-- `styles.css` — diseño (blanco y negro, tipografías Inter Tight + Instrument Serif)
-- `main.js` — animaciones con GSAP + ScrollTrigger y scroll suave con Lenis (alojados en `assets/vendor/`): preloader con contador, títulos que se revelan, galería horizontal anclada, marquesina reactiva al scroll, vista previa de imágenes en Servicios, cursor con inversión de color, botones magnéticos y formulario que envía la cita por WhatsApp
-- `assets/` — logo, foto del equipo e imágenes (WebP), `og-image.jpg` para redes sociales, fuentes (`fonts/`) y librerías (`vendor/`) alojadas en el propio sitio
+## Páginas
+- `/` — portada con buscador tipo Booking y búsqueda con IA
+- `/search/` — resultados con filtros, mapa y comparador
+- `/property/?id=BST-1001` — ficha de la propiedad
+- `/checkout/` — reserva y pago (demo)
+- `/admin/` — panel de la agencia (demo, entra con cualquier correo)
+- `/propuesta/` — propuesta comercial EN/ES
 
-Respeta `prefers-reduced-motion` y funciona en móvil.
+## Publicación
+GitHub Pages desde `main`. Todas las rutas son relativas.
+
+Diseñado por [DGP Global Group](https://dgpglobalgroup.com).

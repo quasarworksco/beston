@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Confirm and pay · BESTON</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#3d1b11" />
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
+  <link rel="stylesheet" href="../assets/css/beston.css" />
+</head>
+<body>
+  <header id="hdr"></header>
+  <main class="container" id="main"></main>
+  <footer id="ftr"></footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+  (() => {
+    const B = window.Beston, { $, $$, t, i, esc, ICON } = B;
+    const qs = new URLSearchParams(location.search);
+    const l = B.byId(qs.get("id")) || B.LISTINGS[0];
+    const months = +qs.get("months") || 12;
+    const movein = qs.get("movein") || new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
+    B.init({ active: l.op });
+    const dep = Math.min(100000, Math.max(6000, Math.round(l.price * 0.01 / 1000) * 1000));
+    const due = l.op === "rent" ? l.price * 2 : dep;
+    let done = null;
+    const COUNTRIES = ["United Kingdom", "España", "Deutschland", "France", "Nederland", "Sverige", "Norge", "Danmark", "Belgique", "Ireland", "Italia", "Schweiz", "United States", "Canada", "United Arab Emirates", "México", "Colombia", "Venezuela", "Argentina", "Other"];
+
+    function summary() {
+      return `<aside class="panel co-sum">
+        <img src="${l.img[0]}" alt="" />
+        <h3>${esc(i.pick(l.t))}</h3>
+        <p class="muted" style="margin:4px 0 0;font-size:14px">${esc(B.areaName(l.area))} · ${B.typeName(l.type)} · ${l.id}</p>
+        <div class="lines">
+          ${l.op === "rent" ? `
+            <div><span>${t("co_move")}</span><span>${new Date(movein).toLocaleDateString(i.lang)}</span></div>
+            <div><span>${t("co_contract")}</span><span>${months} ${t("b_months")}</span></div>
+            <div><span>${t("b_first")}</span><span>${i.money(l.price)}</span></div>
+            <div><span>${t("b_deposit")}</span><span>${i.money(l.price)}</span></div>
+            <div><span>${t("agency_fee")}</span><span>${i.money(0)}</span></div>
+            <div class="tot"><span>${t("b_today")}</span><span>${i.money(due)}</span></div>
+            <div><span>${t("b_monthly")}</span><span>${i.money(l.price)}</span></div>`
+          : `
+            <div><span>${t("price")}</span><span>${i.money(l.price)}</span></div>
+            <div class="tot"><span>${t("b_res_dep")}</span><span>${i.money(due)}</span></div>`}
+        </div>
+        <ul class="perks"><li>${ICON.check}${t("b_free")}</li><li>${ICON.shield}${t("b_secure")}</li></ul>
+      </aside>`;
+    }
+
+    function render() {
+      if (done) return renderDone();
+      $("#main").innerHTML = `
+        <nav class="crumbs"><a href="../property/?id=${l.id}">${esc(i.pick(l.t))}</a><span>/</span><span>${t("co_title")}</span></nav>
+        <div class="co">
+          <form id="cf" novalidate>
+            <h1>${t("co_title")}</h1>
+            <section class="panel">
+              <h2>${t("co_your")}</h2>
+              <label class="fld">${t("co_name")}<input name="name" required autocomplete="name" /></label>
+              <div class="fld2">
+                <label class="fld">${t("co_email")}<input name="email" type="email" required autocomplete="email" /></label>
+                <label class="fld">${t("co_phone")}<input name="phone" type="tel" required autocomplete="tel" /></label>
+              </div>
+              <label class="fld">${t("co_country")}<select name="country" required><option value="">${t("co_country_ph")}</option>${COUNTRIES.map((c) => `<option>${c}</option>`).join("")}</select></label>
+            </section>
+            <section class="panel">
+              <h2>${t("co_pay")}</h2>
+              <div class="paym">
+                <label><input type="radio" name="pm" value="card" checked /><span>${ICON.card}${t("co_card")}</span></label>
+                <label><input type="radio" name="pm" value="wallet" /><span>${ICON.phone}${t("co_wallet")}</span></label>
+                <label><input type="radio" name="pm" value="sepa" /><span>${ICON.bank}${t("co_sepa")}</span></label>
+                <label><input type="radio" name="pm" value="bank" /><span>${ICON.bank}${t("co_bank")}</span></label>
+              </div>
+              <div class="stripe-mock" aria-hidden="true">
+                <div><span>Stripe Payment Element</span><span>${ICON.shield}</span></div>
+                <div><span>•••• •••• •••• ••••</span><span>MM / YY · CVC</span></div>
+              </div>
+              <p class="book__note">${t("co_secure_note")}</p>
+              <div class="demo-note">${ICON.spark}<span>${t("co_demo")}</span></div>
+              <label class="check"><input type="checkbox" name="ok" required /><span>${t("co_terms")}</span></label>
+              <p class="form-err" id="err" role="alert"></p>
+              <button class="btn btn--gold btn--lg btn--block" type="submit" id="pay">${ICON.shield}${t("co_paynow")} · ${i.money(due)}</button>
+            </section>
+          </form>
+          ${summary()}
+        </div>`;
+      $("#cf").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = e.target;
+        const bad = [...f.querySelectorAll("[required]")].filter((x) => (x.type === "checkbox" ? !x.checked : !x.value.trim()) || (x.type === "email" && !/^\S+@\S+\.\S+$/.test(x.value)));
+        $$(".is-bad", f).forEach((x) => x.classList.remove("is-bad"));
+        if (bad.length) {
+          bad.forEach((x) => x.classList.add("is-bad"));
+          $("#err").textContent = i.lang === "es" ? "Revisa los campos marcados." : "Please check the highlighted fields.";
+          bad[0].focus();
+          return;
+        }
+        const btn = $("#pay");
+        btn.disabled = true;
+        btn.innerHTML = `<span class="spin" aria-hidden="true"></span>${i.lang === "es" ? "Procesando pago seguro…" : "Processing secure payment…"}`;
+        setTimeout(() => {
+          const ref = "BST-" + Math.random().toString(36).slice(2, 6).toUpperCase() + "-" + String(Date.now()).slice(-4);
+          done = { ref, name: f.name.value, email: f.email.value, phone: f.phone.value, country: f.country.value, pm: f.pm.value };
+          // the demo admin panel lists the reservations made in this browser
+          const list = JSON.parse(localStorage.getItem("bst_bookings") || "[]");
+          list.unshift({ ref, id: l.id, op: l.op, amount: due, name: done.name, email: done.email, phone: done.phone, country: done.country, pm: done.pm, movein: l.op === "rent" ? movein : "", months: l.op === "rent" ? months : 0, date: new Date().toISOString(), status: "paid" });
+          localStorage.setItem("bst_bookings", JSON.stringify(list.slice(0, 50)));
+          render();
+          scrollTo({ top: 0, behavior: "smooth" });
+        }, 1600);
+      });
+    }
+
+    function renderDone() {
+      const ics = `BEGIN:VCALENDAR%0AVERSION:2.0%0ABEGIN:VEVENT%0ASUMMARY:BESTON ${l.id}%0ADTSTART:${(l.op === "rent" ? movein : new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10)).replace(/-/g, "")}%0AEND:VEVENT%0AEND:VCALENDAR`;
+      $("#main").innerHTML = `
+        <section class="done">
+          <div class="done__ic">${ICON.check}</div>
+          <h1>${t("co_done")}</h1>
+          <p class="muted">${esc(i.pick(l.t))}</p>
+          <p>${t("co_ref")}</p>
+          <span class="ref-code">${done.ref}</span>
+          <div class="lines" style="text-align:left">
+            <div><span>${t("co_name")}</span><span>${esc(done.name)}</span></div>
+            <div class="tot"><span>${t("b_today")}</span><span>${i.money(due)}</span></div>
+          </div>
+          <p>${t("co_next")}</p>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px">
+            <a class="btn btn--dark" href="https://wa.me/${B.SITE.whatsapp}?text=${encodeURIComponent("Hi BESTON, my reservation " + done.ref + " for " + l.id)}" target="_blank" rel="noopener">${t("co_wa")}</a>
+            <a class="btn btn--ghost" download="beston-${l.id}.ics" href="data:text/calendar;charset=utf-8,${ics}">${t("co_calendar")}</a>
+            <a class="btn btn--ghost" href="../">${t("co_back")}</a>
+          </div>
+          <div class="demo-note" style="text-align:left;margin-top:24px">${ICON.spark}<span>${i.lang === "es" ? "Demo: esta reserva ya aparece en el panel de administración." : "Demo: this reservation now appears in the admin panel."} <a href="../admin/#bookings">/admin</a></span></div>
+        </section>`;
+    }
+
+    B.onRender(render);
+  })();
+  </script>
+</body>
+</html>

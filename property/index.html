@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Property · BESTON</title>
+  <meta name="description" content="Property details, photos, location, price insight and online reservation on BESTON." />
+  <meta name="theme-color" content="#3d1b11" />
+  <link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
+  <link rel="stylesheet" href="../assets/css/beston.css" />
+</head>
+<body>
+  <header id="hdr"></header>
+  <main class="container" id="main"></main>
+  <footer id="ftr"></footer>
+
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/app.js"></script>
+  <script>
+  (() => {
+    const B = window.Beston, { $, $$, t, i, esc, ICON } = B;
+    const id = new URLSearchParams(location.search).get("id") || "BST-1001";
+    const l = B.byId(id) || B.LISTINGS[0];
+    B.init({ active: l.op });
+
+    // reference data for the demo (Málaga airport km, minutes to beach, sale €/m², rent €/m²/month)
+    const AREA = {
+      "golden-mile": [50, 3, 7800, 30], "puerto-banus": [55, 2, 7200, 29], "nueva-andalucia": [55, 8, 5200, 21], "benahavis": [60, 12, 5600, 22],
+      "la-zagaleta": [62, 15, 8200, 30], "estepona": [75, 5, 4300, 17], "sierra-blanca": [50, 8, 7400, 28], "marbella-centro": [48, 4, 5600, 22],
+      "elviria": [40, 5, 4400, 18], "mijas": [25, 6, 3600, 16], "fuengirola": [22, 2, 3900, 18], "malaga": [10, 8, 4200, 20],
+      "sotogrande": [100, 6, 4700, 18], "benalmadena": [15, 6, 3500, 16],
+    };
+    const [airport, beach, sqmSale, sqmRent] = AREA[l.area];
+    const isNew = l.year >= 2023;
+    const golf = l.f.includes("golf") ? 5 : 15;
+
+    function insight() {
+      if (!l.size) return null;
+      const avg = (l.op === "sale" ? sqmSale : sqmRent) * l.size;
+      const pct = Math.round(((l.price - avg) / avg) * 100);
+      return { pct, avg };
+    }
+
+    function aiSummary() {
+      const es = i.lang === "es";
+      const pts = [];
+      const fs = l.f.map((f) => t("ft_" + f).toLowerCase());
+      if (l.type === "plot") {
+        pts.push(es ? `Parcela de ${i.num(l.plot)} m² con licencia y proyecto aprobado: puedes empezar a construir sin esperar permisos.` : `${i.num(l.plot)} m² plot sold with licence and approved project: you can start building without waiting for permits.`);
+      } else {
+        pts.push(es ? `${B.typeName(l.type)} de ${l.beds} dormitorios y ${i.num(l.size)} m² en ${B.areaName(l.area)}${l.op === "rent" ? ", disponible para alquiler de larga duración" : ""}.` : `${l.beds}-bedroom ${B.typeName(l.type).toLowerCase()} of ${i.num(l.size)} m² in ${B.areaName(l.area)}${l.op === "rent" ? ", available for a long-term lease" : ""}.`);
+      }
+      pts.push(es ? `Lo mejor: ${fs.slice(0, 4).join(", ")}.` : `Highlights: ${fs.slice(0, 4).join(", ")}.`);
+      pts.push(es ? `A ${beach} min de la playa y ${airport} km del aeropuerto de Málaga.` : `${beach} min to the beach and ${airport} km from Málaga airport.`);
+      if (l.f.includes("pets")) pts.push(es ? "Admite mascotas: poco común en alquileres de la zona." : "Pets allowed — uncommon for rentals in this area.");
+      if (l.op === "sale") pts.push(isNew ? (es ? "Obra nueva: paga 10% de IVA + 1,2% de AJD en lugar del 7% de ITP." : "New build: pays 10% VAT + 1.2% stamp duty instead of 7% transfer tax.") : (es ? "Segunda mano: impuesto de transmisión (ITP) del 7% en Andalucía." : "Resale: 7% transfer tax (ITP) in Andalusia."));
+      if (l.energy === "A" || l.energy === "B") pts.push(es ? `Certificado energético ${l.energy}: facturas bajas todo el año.` : `Energy rating ${l.energy}: low running costs all year.`);
+      return pts;
+    }
+
+    function deposit() { return Math.min(100000, Math.max(6000, Math.round(l.price * 0.01 / 1000) * 1000)); }
+
+    function render() {
+      document.title = i.pick(l.t) + " · BESTON";
+      const ins = insight();
+      const fav = B.favs().includes(l.id);
+      const similar = B.LISTINGS.filter((x) => x.id !== l.id && x.op === l.op && (x.type === l.type || x.area === l.area)).slice(0, 3);
+      const imgs = l.img;
+      const pc = ins ? Math.max(4, Math.min(96, 50 + ins.pct * 1.5)) : 50;
+
+      $("#main").innerHTML = `
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="../">BESTON</a><span>/</span><a href="../search/?op=${l.op}">${t("op_" + l.op)}</a><span>/</span><a href="../search/?op=${l.op}&area=${l.area}">${esc(B.areaName(l.area))}</a><span>/</span><span>${l.id}</span></nav>
+        <div class="p-head">
+          <div>
+            <h1>${esc(i.pick(l.t))}</h1>
+            <p>${ICON.pin}${esc(B.areaName(l.area))}, Málaga · <button type="button" class="ref" id="ref" title="${t("p_copy")}">${t("p_ref")} ${l.id}</button>
+            ${l.rating ? `<span class="score"><b>${l.rating.toFixed(1)}</b><span>${B.ratingWord(l.rating)} · ${l.reviews} ${t("reviews")}</span></span>` : ""}</p>
+          </div>
+          <div class="p-actions">
+            <button type="button" class="btn btn--ghost btn--sm" id="share"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>${t("p_share")}</button>
+            <button type="button" class="btn btn--ghost btn--sm p-fav${fav ? " is-on" : ""}" data-fav="${l.id}" aria-pressed="${fav}">${ICON.heart}<span>${t(fav ? "saved" : "save")}</span></button>
+          </div>
+        </div>
+
+        <div class="gallery">
+          ${[0, 1, 2, 3, 0].slice(0, 5).map((n, k) => `<button type="button" data-g="${k % imgs.length}" aria-label="Photo ${k + 1}"><img src="${imgs[(k) % imgs.length]}" alt="" ${k ? 'loading="lazy"' : ""} />${k === 4 ? `<span class="gallery__more">${t("p_photos")} (${imgs.length})</span>` : ""}</button>`).join("")}
+        </div>
+
+        <div class="p-layout">
+          <div>
+            <div class="p-stats">
+              ${l.type === "plot"
+                ? `<div class="p-stat">${ICON.size}<div><b>${i.num(l.plot)} m²</b><small>${t("plot")}</small></div></div>`
+                : `<div class="p-stat">${ICON.bed}<div><b>${l.beds}</b><small>${t("f_beds")}</small></div></div>
+                   <div class="p-stat">${ICON.bath}<div><b>${l.baths}</b><small>${t("baths")}</small></div></div>
+                   <div class="p-stat">${ICON.size}<div><b>${i.num(l.size)} m²</b><small>${t("size")}</small></div></div>
+                   ${l.plot ? `<div class="p-stat">${ICON.size}<div><b>${i.num(l.plot)} m²</b><small>${t("plot")}</small></div></div>` : ""}`}
+              <div class="p-stat">${ICON.pin}<div><b>${beach} min</b><small>${t("d_beach")}</small></div></div>
+            </div>
+
+            <section class="p-sec ai-box" style="margin-top:28px">
+              <h2>${ICON.spark}${t("p_ai")}</h2>
+              <ul>${aiSummary().map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+              ${ins ? `<div class="insight"><div><b>${t("p_insight")}:</b> ${Math.abs(ins.pct)}% ${ins.pct <= 0 ? t("p_below") : t("p_above")}</div><div class="insight__bar" aria-hidden="true"><i style="left:${pc}%"></i></div></div>` : ""}
+            </section>
+
+            <section class="p-sec">
+              <h2>${t("p_overview")}</h2>
+              <p>${esc(i.pick(l.d))}</p>
+              ${["de", "fr"].includes(i.lang) ? `<p class="muted" style="font-size:13px">${ICON.spark} ${t("p_translate")}</p>` : ""}
+            </section>
+
+            <section class="p-sec">
+              <h2>${t("p_features")}</h2>
+              <ul class="p-feats">${l.f.map((f) => `<li>${ICON.check}${t("ft_" + f)}</li>`).join("")}</ul>
+            </section>
+
+            <section class="p-sec">
+              <h2>${t("p_details")}</h2>
+              <dl class="dl">
+                <div><dt>${t("p_ref")}</dt><dd>${l.id}</dd></div>
+                <div><dt>${t("p_type")}</dt><dd>${B.typeName(l.type)}</dd></div>
+                <div><dt>${t("op")}</dt><dd>${t("op_" + l.op)}</dd></div>
+                ${l.year ? `<div><dt>${t("p_year")}</dt><dd>${l.year}</dd></div>` : ""}
+                <div><dt>${t("p_energy")}</dt><dd>${l.energy}</dd></div>
+                ${l.op === "sale" && l.size ? `<div><dt>€/m²</dt><dd>${i.money(l.price / l.size)}</dd></div>` : ""}
+                <div><dt>${t("d_airport")}</dt><dd>${airport} km</dd></div>
+                <div><dt>${t("d_golf")}</dt><dd>${golf} min</dd></div>
+              </dl>
+            </section>
+
+            ${l.op === "sale" ? `
+            <section class="p-sec" id="mort">
+              <h2>${t("p_mortgage")}</h2>
+              <div class="fld2">
+                <label class="fld">${t("m_down")} (%)<input type="number" id="m-down" value="30" min="10" max="100" step="5" /></label>
+                <label class="fld">${t("m_rate")} (%)<input type="number" id="m-rate" value="3.2" min="0" max="10" step="0.1" /></label>
+                <label class="fld">${t("m_years")}<input type="number" id="m-years" value="25" min="5" max="35" step="1" /></label>
+              </div>
+              <div class="lines" id="m-out"></div>
+            </section>` : ""}
+
+            <section class="p-sec">
+              <h2>${t("p_location")}</h2>
+              <div class="pmapwrap"><div class="pmap" id="pmap"></div></div>
+            </section>
+
+            <section class="p-sec" style="border-bottom:0">
+              <h2>${t("p_agent")}</h2>
+              <div class="agent">
+                <span class="agent__ph" aria-hidden="true">A</span>
+                <div><b>Andrea Sanchez</b><small>BESTON Real Estate · ${t("p_agent_langs")}</small></div>
+                <a class="btn btn--dark btn--sm" href="https://wa.me/${B.SITE.whatsapp}?text=${encodeURIComponent("Hi BESTON, I'm interested in " + l.id + " — " + i.pick(l.t))}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 20.5l1.3-4.2A8.5 8.5 0 1 1 8 19.4l-4.5 1.1Z"/><path d="M9 9.5c.4 1.8 2.2 4 4.6 4.8l1.3-1.2 2 1-.4 1.6c-3.6.6-8.7-4.2-8.3-7.6l1.6-.5 1 2-1.1 1.2" /></svg>WhatsApp</a>
+              </div>
+            </section>
+          </div>
+
+          <aside class="book" id="book" aria-label="Reservation"></aside>
+        </div>
+
+        ${similar.length ? `<section class="section" style="padding-top:20px"><div class="section__head"><h2 class="h2">${t("p_similar")}</h2></div><div class="grid">${similar.map(B.card).join("")}</div></section>` : ""}
+      `;
+      renderBook();
+      if (l.op === "sale") { mortgage(); $$("#mort input").forEach((x) => x.addEventListener("input", mortgage)); }
+      bindPage();
+      drawMap();
+    }
+
+    let bookTab = "reserve";
+    function renderBook() {
+      const box = $("#book");
+      const today = new Date(); today.setDate(today.getDate() + 14);
+      const iso = today.toISOString().slice(0, 10);
+      if (l.op === "rent") {
+        box.innerHTML = `
+          <p class="book__price">${B.price(l)}</p>
+          <div class="seg book__tabs" role="group"><button type="button" aria-pressed="${bookTab === "reserve"}" data-bt="reserve">${t("b_reserve")}</button><button type="button" aria-pressed="${bookTab === "view"}" data-bt="view">${t("b_viewing")}</button></div>
+          ${bookTab === "reserve" ? `
+          <form id="bf">
+            <div class="fld2">
+              <label class="fld">${t("b_movein")}<input type="date" name="movein" value="${iso}" min="${new Date().toISOString().slice(0, 10)}" required /></label>
+              <label class="fld">${t("b_length")}<select name="months"><option value="6">6 ${t("b_months")}</option><option value="12" selected>12 ${t("b_months")}</option><option value="24">24 ${t("b_months")}</option><option value="36">36 ${t("b_months")}</option></select></label>
+            </div>
+            <div class="lines">
+              <div><span>${t("b_first")}</span><span>${i.money(l.price)}</span></div>
+              <div><span>${t("b_deposit")}</span><span>${i.money(l.price)}</span></div>
+              <div><span>${t("agency_fee")}</span><span style="color:var(--ok);font-weight:600">${i.money(0)}</span></div>
+              <div class="tot"><span>${t("b_today")}</span><span>${i.money(l.price * 2)}</span></div>
+            </div>
+            <button class="btn btn--gold btn--lg btn--block" type="submit">${t("b_reserve")}</button>
+            <p class="book__note">${t("agency_note")}</p>
+          </form>` : viewingForm()}
+          <ul class="perks"><li>${ICON.check}${t("b_free")}</li><li>${ICON.shield}${t("b_secure")}</li></ul>`;
+      } else {
+        const dep = deposit();
+        box.innerHTML = `
+          <p class="book__price">${B.price(l)}</p>
+          <div class="seg book__tabs" role="group"><button type="button" aria-pressed="${bookTab === "reserve"}" data-bt="reserve">${t("b_reserve")}</button><button type="button" aria-pressed="${bookTab === "view"}" data-bt="view">${t("b_viewing")}</button></div>
+          ${bookTab === "reserve" ? `
+          <form id="bf">
+            <div class="lines">
+              <div><span>${t("price")}</span><span>${i.money(l.price)}</span></div>
+              <div class="tot"><span>${t("b_res_dep")}</span><span>${i.money(dep)}</span></div>
+            </div>
+            <p class="book__note" style="margin:0 0 14px">${t("b_res_note")}</p>
+            <button class="btn btn--gold btn--lg btn--block" type="submit">${t("b_reserve")}</button>
+          </form>` : viewingForm()}
+          <ul class="perks"><li>${ICON.check}${t("b_free")}</li><li>${ICON.shield}${t("b_secure")}</li></ul>`;
+      }
+      $$("[data-bt]", box).forEach((b) => b.addEventListener("click", () => { bookTab = b.dataset.bt; renderBook(); }));
+      const bf = $("#bf", box);
+      if (bf) bf.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const p = new URLSearchParams({ id: l.id });
+        if (l.op === "rent") { p.set("movein", bf.movein.value); p.set("months", bf.months.value); }
+        location.href = "../checkout/?" + p;
+      });
+      const vf = $("#vf", box);
+      if (vf) vf.addEventListener("submit", (e) => {
+        e.preventDefault();
+        vf.innerHTML = `<div class="demo-note" role="status">${ICON.check}<span>${t("v_ok")}</span></div>`;
+      });
+    }
+    function viewingForm() {
+      const d = new Date(); d.setDate(d.getDate() + 3);
+      return `<form id="vf">
+        <div class="radio-row"><label><input type="radio" name="vt" value="p" checked /><span>${t("v_inperson")}</span></label><label><input type="radio" name="vt" value="v" /><span>${t("v_video")}</span></label></div>
+        <div class="fld2"><label class="fld">${t("date")}<input type="date" name="d" value="${d.toISOString().slice(0, 10)}" required /></label>
+        <label class="fld">${t("time")}<select name="h"><option>10:00</option><option>11:30</option><option>13:00</option><option>16:30</option><option>18:00</option></select></label></div>
+        <label class="fld">${t("co_name")}<input name="n" required autocomplete="name" /></label>
+        <label class="fld">${t("co_phone")}<input name="p" type="tel" required autocomplete="tel" /></label>
+        <button class="btn btn--dark btn--lg btn--block" type="submit">${t("v_send")}</button>
+      </form>`;
+    }
+
+    function mortgage() {
+      const down = Math.min(100, Math.max(0, +$("#m-down").value || 0)) / 100;
+      const rate = (+$("#m-rate").value || 0) / 100 / 12;
+      const n = (+$("#m-years").value || 25) * 12;
+      const loan = l.price * (1 - down);
+      const pay = rate ? loan * rate / (1 - Math.pow(1 + rate, -n)) : loan / n;
+      const taxes = isNew ? l.price * 0.112 : l.price * 0.07;
+      const fees = l.price * 0.015;
+      $("#m-out").innerHTML = `
+        <div><span>${t("m_loan")}</span><span>${i.money(loan)}</span></div>
+        <div><span>${t("m_taxes")} (${isNew ? "IVA 10% + AJD 1.2%" : "ITP 7%"})</span><span>${i.money(taxes)}</span></div>
+        <div><span>${t("m_fees")}</span><span>${i.money(fees)}</span></div>
+        <div><span>${t("m_cash")}</span><span>${i.money(l.price * down + taxes + fees)}</span></div>
+        <div class="tot"><span>${t("m_monthly")}</span><span>${i.money(pay)}</span></div>`;
+    }
+
+    function bindPage() {
+      $$(".gallery button").forEach((b) => b.addEventListener("click", () => lightbox(+b.dataset.g)));
+      $("#ref").addEventListener("click", () => { navigator.clipboard && navigator.clipboard.writeText(l.id); B.toast(t("p_copied")); });
+      $("#share").addEventListener("click", async () => {
+        if (navigator.share) { try { await navigator.share({ title: i.pick(l.t), url: location.href }); } catch {} }
+        else { navigator.clipboard && navigator.clipboard.writeText(location.href); B.toast(t("p_copied")); }
+      });
+      const pf = $(".p-fav");
+      document.addEventListener("bst:fav", () => { const on = B.favs().includes(l.id); pf.querySelector("span").textContent = t(on ? "saved" : "save"); }, { once: false });
+    }
+
+    function lightbox(n) {
+      const draw = () => `<img src="${l.img[n]}" alt="" /><div class="lightbox__nav"><button type="button" data-p>‹</button><span>${n + 1} / ${l.img.length}</span><button type="button" data-n>›</button></div>`;
+      const m = B.modal(`<div class="modal__head" style="background:#000;border:0"><span></span><button type="button" class="icon-btn" style="color:#fff" data-close aria-label="Close">${ICON.close}</button></div><div id="lb">${draw()}</div>`, "lightbox");
+      const lb = $("#lb", m.el);
+      const go = (d) => { n = (n + d + l.img.length) % l.img.length; lb.innerHTML = draw(); };
+      lb.addEventListener("click", (e) => { if (e.target.closest("[data-p]")) go(-1); if (e.target.closest("[data-n]")) go(1); });
+      const key = (e) => { if (!document.body.contains(m.el)) return removeEventListener("keydown", key); if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1); };
+      addEventListener("keydown", key);
+    }
+
+    function drawMap() {
+      B.leaflet().then((L) => {
+        const el = document.getElementById("pmap"); if (!el) return;
+        const p = B.pos(l);
+        const map = L.map(el, { scrollWheelZoom: false }).setView(p, 14);
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: "© OpenStreetMap contributors", maxZoom: 19 }).addTo(map);
+        L.circle(p, { radius: 350, color: "#3d1b11", weight: 1.5, fillColor: "#c9973f", fillOpacity: 0.25 }).addTo(map);
+      }).catch(() => {});
+    }
+
+    B.onRender(render);
+  })();
+  </script>
+</body>
+</html>

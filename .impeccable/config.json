@@ -1,0 +1,164 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-11-29T04:42:32.383Z",
+        "reason": "brand commitment: el logo en assets/logo usa Plus Jakarta Sans (README de identidad)"
+      },
+      {
+        "rule": "repeated-container-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-29T04:44:15.834Z",
+        "reason": "falso positivo: etiquetas de rol de la tabla Quién ve qué, visibles solo en móvil donde se oculta la cabecera"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-29T04:44:15.843Z",
+        "reason": "falso positivo: las secciones .lamina son hojas de ancho completo de la página, no tarjetas"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T14:53:59.467Z",
+        "reason": "Estándar de diseño DGP (CONTEXTO-DGP.md): secciones numeradas como folios y acento en serif itálica, igual que el sitio de referencia allinoneadvisor.net"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T14:53:59.483Z",
+        "reason": "Estándar de diseño DGP (CONTEXTO-DGP.md): secciones numeradas como folios y acento en serif itálica, igual que el sitio de referencia allinoneadvisor.net"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "etapas/index.html"
+        ],
+        "createdAt": "2026-11-30T14:53:59.495Z",
+        "reason": "Estándar de diseño DGP (CONTEXTO-DGP.md): secciones numeradas como folios y acento en serif itálica, igual que el sitio de referencia allinoneadvisor.net"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "etapas/index.html"
+        ],
+        "createdAt": "2026-11-30T14:53:59.509Z",
+        "reason": "Estándar de diseño DGP (CONTEXTO-DGP.md): secciones numeradas como folios y acento en serif itálica, igual que el sitio de referencia allinoneadvisor.net"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T17:28:54.672Z",
+        "reason": "falso positivo: imágenes de la vista previa que sigue al cursor (.vista-cursor), visibles al pasar sobre cada servicio"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T17:28:54.688Z",
+        "reason": "falso positivo: secciones a sangre; el margen interior lo da .marco (clamp 20-64px), verificado en capturas 390 y 1440"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "etapas/index.html"
+        ],
+        "createdAt": "2026-11-30T17:28:54.704Z",
+        "reason": "falso positivo: secciones a sangre; el margen interior lo da .marco, verificado en capturas"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T17:28:54.719Z",
+        "reason": "titulares de display y la frase de promesa (28-58px) con interlineado 1.12; el texto corrido usa 1.5"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T17:28:54.734Z",
+        "reason": "falso positivo: «USD» es .32em de una cifra de 56-120px (18-38px reales)"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-30T17:28:54.749Z",
+        "reason": "falso positivo del análisis estático: texto claro sobre la foto de portada con velo oscuro; contraste revisado en capturas"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-11-30T17:28:54.764Z",
+        "reason": "Estándar de diseño DGP (CONTEXTO-DGP.md): serif de acento solo en una o dos palabras por titular"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "etapas/index.html"
+        ],
+        "createdAt": "2026-11-30T17:28:54.778Z",
+        "reason": "es una ruta de navegación real (Inicio / Etapas), no una etiqueta decorativa"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "app/index.html"
+        ],
+        "createdAt": "2026-11-30T17:28:54.792Z",
+        "reason": "falso positivo: la sombra es la sombra neutra del panel (--sombra-panel, azul noche casi negro), no un halo de color"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "app/index.html"
+        ],
+        "createdAt": "2026-11-30T21:39:41.652Z",
+        "reason": "falso positivo: indicador de carga de 2 px que solo corre mientras el panel espera al servidor"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "guia/index.html"
+        ],
+        "createdAt": "2026-11-30T21:39:48.526Z",
+        "reason": "falso positivo: sombra neutra de elevación del sistema (--sombra-1/2, azul marino al 6-18 %) sobre tarjetas claras; la página es clara"
+      }
+    ]
+  }
+}
